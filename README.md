@@ -57,12 +57,18 @@ Use the approved full product names and neutral account actions: Open Usable Mem
 
 The Faroese newsletter uses a real link to `https://vilt.fo/#tidindabraev`. It does not collect or submit an address on this static site. The existing signup service, explicit consent, confirmation and unsubscribe remain authoritative. Do not proxy with a forged Origin, publish the old prototype form, or retire VILT before its service/signed links are migrated. No subscriber data, email or billing change is required for this homepage release.
 
+The contact-form change replaces email actions with hosted Usable Forms links.
+Its [provisioning specification](homepage/CONTACT-FORM-SETUP.md) documents the
+published English, Faroese and Danish forms and their verified response handling.
+Forms are hosted in a dedicated private workspace; respondents need no account.
+Legacy Faroese pages use `data-i18n-href` to localize the form destination.
+
 ## Production release
 
 The real host is Fly.io app `usable-landing-page` in Amsterdam, not GitHub Pages. Pushing Git alone does not deploy. Use a reviewed Conventional Commit/PR and an exact clean committed source tree for deployment, so unrelated local modifications cannot leak into a release.
 
 ```sh
-flyctl deploy -a usable-landing-page --now
+flyctl deploy -a usable-landing-page --yes
 ```
 
 Fly authentication is user-scoped; never put its token in this repository or logs. Validate the final image, then verify the live canonical EN/FO/DA pages, script/style hashes, public media ZIP, old routes, aliases, analytics and protected-path 404s. Preserve the exact `www.usable.dev` UWA property and pinned tracker integrity; do not create a second Faroese analytics property.

@@ -1,0 +1,375 @@
+{
+  "siteName": "Usable Website Contact",
+  "projectName": "usable-landing-page",
+  "siteKey": "usable_website_contact",
+  "workspaceMode": "create-dedicated",
+  "serverTokenAccess": "none",
+  "verifySubmit": "write-smoke",
+  "forms": [
+    {
+      "key": "contact_en",
+      "title": "Contact Usable",
+      "locale": "en",
+      "description": "Tell us how we can help. Ask about our products, a project, support, billing or privacy. We will reply using the email address you provide.",
+      "fillingStyle": "classic",
+      "publicSlug": "usable-contact-en",
+      "fields": [
+        {
+          "id": "name",
+          "type": "short-text",
+          "label": "Name",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "respondentRole": "name",
+          "validation": {
+            "max": 120
+          }
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "respondentRole": "email"
+        },
+        {
+          "id": "organisation",
+          "type": "short-text",
+          "label": "Organisation (optional)",
+          "required": false,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "validation": {
+            "max": 160
+          }
+        },
+        {
+          "id": "topic",
+          "type": "dropdown",
+          "label": "Topic",
+          "required": true,
+          "privacy": "internal",
+          "agentReadable": false,
+          "options": [
+            {
+              "id": "general",
+              "label": "Products and projects"
+            },
+            {
+              "id": "support",
+              "label": "Technical support"
+            },
+            {
+              "id": "billing",
+              "label": "Billing, cancellation and refunds"
+            },
+            {
+              "id": "privacy",
+              "label": "Privacy and data rights"
+            },
+            {
+              "id": "press",
+              "label": "Press and brand resources"
+            },
+            {
+              "id": "events",
+              "label": "Events and Usable Luttaka"
+            },
+            {
+              "id": "other",
+              "label": "Other"
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "type": "long-text",
+          "label": "Your message",
+          "description": "Please include enough detail for us to help.",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "validation": {
+            "max": 5000
+          }
+        }
+      ],
+      "theme": {
+        "presentation": "default",
+        "accentColor": "#347CBF",
+        "backgroundColor": "#FBFAF7",
+        "typography": "system",
+        "formHeading": "Contact Usable",
+        "submitLabel": "Send message",
+        "thankYouTitle": "Thank you for your message",
+        "thankYouMessage": "We have received your message and will reply by email."
+      },
+      "privacy": {
+        "controllerName": "Usable Sp/f",
+        "purpose": "Respond to enquiries and manage follow-up with Usable.",
+        "privacyNotice": "Usable Sp/f uses these details to answer your enquiry and manage follow-up. Your message is stored in a private Usable workspace.",
+        "collectIpAddress": false,
+        "allowAiAnalysis": false,
+        "sensitiveDataAcknowledged": false
+      },
+      "notifications": {
+        "ownerEmails": [],
+        "notifyOwnerPerResponse": false,
+        "ownerEmailMode": "link-only",
+        "respondentConfirmation": false,
+        "respondentAnswerCopy": false,
+        "finalTimeNotification": false
+      },
+      "publish": {
+        "access": "public"
+      }
+    },
+    {
+      "key": "contact_fo",
+      "title": "Samband við Usable",
+      "locale": "fo",
+      "description": "Greið okkum frá, hvussu vit kunnu hjálpa. Send ein spurning um vørur okkara, eina verkætlan, stuðul, gjalding ella dátuvernd. Vit svara á teldupostbústaðin, sum tú upplýsir.",
+      "fillingStyle": "classic",
+      "publicSlug": "usable-contact-fo",
+      "fields": [
+        {
+          "id": "name",
+          "type": "short-text",
+          "label": "Navn",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "respondentRole": "name",
+          "validation": {
+            "max": 120
+          }
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Teldupostur",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "respondentRole": "email"
+        },
+        {
+          "id": "organisation",
+          "type": "short-text",
+          "label": "Felagsskapur (valfrítt)",
+          "required": false,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "validation": {
+            "max": 160
+          }
+        },
+        {
+          "id": "topic",
+          "type": "dropdown",
+          "label": "Evni",
+          "required": true,
+          "privacy": "internal",
+          "agentReadable": false,
+          "options": [
+            {
+              "id": "general",
+              "label": "Vørur og verkætlanir"
+            },
+            {
+              "id": "support",
+              "label": "Tøkniligur stuðul"
+            },
+            {
+              "id": "billing",
+              "label": "Gjøld, uppsøgn og afturgjald"
+            },
+            {
+              "id": "privacy",
+              "label": "Dátuvernd og dáturættindi"
+            },
+            {
+              "id": "press",
+              "label": "Miðlar og vørumerki"
+            },
+            {
+              "id": "events",
+              "label": "Tiltøk og Usable Luttaka"
+            },
+            {
+              "id": "other",
+              "label": "Annað"
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "type": "long-text",
+          "label": "Tíni boð",
+          "description": "Greið frá tíni áheitan, so vit kunnu hjálpa tær.",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "validation": {
+            "max": 5000
+          }
+        }
+      ],
+      "theme": {
+        "presentation": "default",
+        "accentColor": "#347CBF",
+        "backgroundColor": "#FBFAF7",
+        "typography": "system",
+        "formHeading": "Samband við Usable",
+        "submitLabel": "Send boð",
+        "thankYouTitle": "Takk fyri tíni boð",
+        "thankYouMessage": "Vit hava fingið tíni boð og venda aftur til tín við telduposti."
+      },
+      "privacy": {
+        "controllerName": "Usable Sp/f",
+        "purpose": "Svara áheitanum og fyrispurningum til Usable.",
+        "privacyNotice": "Usable Sp/f brúkar upplýsingarnar til at svara tíni áheitan og fylgja henni upp. Boðini verða goymd í einum privatum Usable-arbeiðsøki.",
+        "collectIpAddress": false,
+        "allowAiAnalysis": false,
+        "sensitiveDataAcknowledged": false,
+        "safetyNotice": "Lat bert inn upplýsingar, sum tú ætlar, at eigarin av hesum formulari skal fáa. Lat ongantíð inn loyniorð, einnýtisloynitøl, endurheimtingarloynitøl, API-lyklar, privatlyklar, gjaldskortnummur ella upplýsingar, sum formularurin ikki biður um."
+      },
+      "notifications": {
+        "ownerEmails": [],
+        "notifyOwnerPerResponse": false,
+        "ownerEmailMode": "link-only",
+        "respondentConfirmation": false,
+        "respondentAnswerCopy": false,
+        "finalTimeNotification": false
+      },
+      "publish": {
+        "access": "public"
+      }
+    },
+    {
+      "key": "contact_da",
+      "title": "Kontakt Usable",
+      "locale": "en",
+      "description": "Fortæl os, hvordan vi kan hjælpe. Spørg om vores produkter, et projekt, support, betaling eller databeskyttelse. Vi svarer på den e-mailadresse, du oplyser.",
+      "fillingStyle": "classic",
+      "publicSlug": "usable-contact-da",
+      "fields": [
+        {
+          "id": "name",
+          "type": "short-text",
+          "label": "Navn",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "respondentRole": "name",
+          "validation": {
+            "max": 120
+          }
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "E-mail",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "respondentRole": "email"
+        },
+        {
+          "id": "organisation",
+          "type": "short-text",
+          "label": "Organisation (valgfrit)",
+          "required": false,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "validation": {
+            "max": 160
+          }
+        },
+        {
+          "id": "topic",
+          "type": "dropdown",
+          "label": "Emne",
+          "required": true,
+          "privacy": "internal",
+          "agentReadable": false,
+          "options": [
+            {
+              "id": "general",
+              "label": "Produkter og projekter"
+            },
+            {
+              "id": "support",
+              "label": "Teknisk support"
+            },
+            {
+              "id": "billing",
+              "label": "Betaling, opsigelse og tilbagebetaling"
+            },
+            {
+              "id": "privacy",
+              "label": "Databeskyttelse og datarettigheder"
+            },
+            {
+              "id": "press",
+              "label": "Presse og brandmateriale"
+            },
+            {
+              "id": "events",
+              "label": "Arrangementer og Usable Luttaka"
+            },
+            {
+              "id": "other",
+              "label": "Andet"
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "type": "long-text",
+          "label": "Din besked",
+          "description": "Beskriv din henvendelse, så vi kan hjælpe dig.",
+          "required": true,
+          "privacy": "personal_data",
+          "agentReadable": false,
+          "validation": {
+            "max": 5000
+          }
+        }
+      ],
+      "theme": {
+        "presentation": "default",
+        "accentColor": "#347CBF",
+        "backgroundColor": "#FBFAF7",
+        "typography": "system",
+        "formHeading": "Kontakt Usable",
+        "submitLabel": "Send besked",
+        "thankYouTitle": "Tak for din besked",
+        "thankYouMessage": "Vi har modtaget din besked og vender tilbage via e-mail."
+      },
+      "privacy": {
+        "controllerName": "Usable Sp/f",
+        "purpose": "Besvare henvendelser og følge op hos Usable.",
+        "privacyNotice": "Usable Sp/f bruger oplysningerne til at besvare din henvendelse og følge op. Din besked gemmes i et privat Usable-arbejdsområde.",
+        "collectIpAddress": false,
+        "allowAiAnalysis": false,
+        "sensitiveDataAcknowledged": false,
+        "safetyNotice": "Indsend kun oplysninger, som du ønsker at dele med ejeren af formularen. Indsend aldrig adgangskoder, engangskoder, gendannelseskoder, API-nøgler, private nøgler, betalingskortnumre eller oplysninger, som formularen ikke beder om."
+      },
+      "notifications": {
+        "ownerEmails": [],
+        "notifyOwnerPerResponse": false,
+        "ownerEmailMode": "link-only",
+        "respondentConfirmation": false,
+        "respondentAnswerCopy": false,
+        "finalTimeNotification": false
+      },
+      "publish": {
+        "access": "public"
+      }
+    }
+  ]
+}

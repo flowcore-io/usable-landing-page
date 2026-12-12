@@ -11,6 +11,7 @@
  *   data-i18n-placeholder="key"  → sets placeholder attribute
  *   data-i18n-title="key"        → sets title attribute
  *   data-i18n-content="key"      → sets content attribute (meta tags)
+ *   data-i18n-href="key"         → sets the localized link destination
  *   data-i18n-list="key"         → replaces <li> children from JSON array
  */
 
@@ -89,7 +90,7 @@ class I18n {
     });
 
     // 3. Attributes
-    ['alt', 'aria-label', 'placeholder', 'title', 'content'].forEach(attr => {
+    ['alt', 'aria-label', 'placeholder', 'title', 'content', 'href'].forEach(attr => {
       document.querySelectorAll(`[data-i18n-${attr}]`).forEach(el => {
         const key = el.getAttribute(`data-i18n-${attr}`);
         if (this.translations[key] != null) el.setAttribute(attr, this.translations[key]);

@@ -208,7 +208,7 @@ html[lang="fo"] .hero__title { font-size: clamp(3.5rem, 6.5vw, 5.8rem); }
 .contact__heading { margin-top: 1.25rem; font-size: clamp(2.5rem, 4.2vw, 3.5rem); line-height: 1.06; letter-spacing: -0.04em; }
 .contact__body { max-width: 26rem; font-size: 1.125rem; line-height: 1.6; }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 1.75rem; }
-.contact__email { font-size: 0.9375rem; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+.contact__note { font-size: 0.9375rem; color: var(--text-on-paper); }
 .footer { background: var(--usable-ink); color: var(--usable-paper); padding-top: 3rem; padding-bottom: 1.5rem; }
 .footer__top { display: flex; align-items: start; justify-content: space-between; gap: 3rem; }
 .footer__logo { width: 140px; height: 48px; object-fit: contain; }
