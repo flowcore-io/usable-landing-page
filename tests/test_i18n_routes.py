@@ -96,27 +96,13 @@ class DirectFaroeseRouteTests(unittest.TestCase):
             source,
         )
 
-    def test_answer_first_section_has_complete_faroese_copy(self):
-        homepage = HOME_SOURCE.read_text(encoding="utf-8")
-        translations = json.loads(FAROESE_TRANSLATIONS.read_text(encoding="utf-8"))
-        keys = (
-            "home.answer-first.title",
-            "home.answer-first.description",
-            "home.answer-first.what.label",
-            "home.answer-first.what.title",
-            "home.answer-first.what.description",
-            "home.answer-first.agents.label",
-            "home.answer-first.agents.title",
-            "home.answer-first.agents.description",
-            "home.answer-first.verify.label",
-            "home.answer-first.verify.title",
-            "home.answer-first.verify.description",
-        )
-
-        for key in keys:
-            with self.subTest(key=key):
-                self.assertIn(key, homepage)
-                self.assertTrue(translations.get(key))
+    def test_faroese_home_is_localized_before_javascript(self):
+        homepage = (ROOT / "fo/index.html").read_text(encoding="utf-8")
+        self.assertIn('<html lang="fo"', homepage)
+        for phrase in ("Byrja ongantíð", "frá botni", "tvær ferðir.", "Opna Usable Memory", "Opna Usable Chat"):
+            self.assertIn(phrase, homepage)
+        self.assertNotIn('data-i18n="home.', homepage)
+        self.assertNotIn("Never start", homepage)
 
     def probe(self, pathname, saved_language=None, search="?source=test", hash_value="#content"):
         config = {

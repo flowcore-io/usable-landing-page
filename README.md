@@ -1,189 +1,68 @@
-# Usable Landing Page
+# Usable website
 
-A beautiful, responsive landing page for Usable - the shared memory platform for development teams. Built with vanilla HTML, CSS, and JavaScript following Orlando's design philosophy and BEM methodology.
+Vanilla HTML, CSS and JavaScript. The production homepage implements the approved December 2026 OpenDesign in English, Faroese and Danish. Existing product, legal, blog, conference and unlisted film-preview pages remain available.
 
-## 🎨 Design Features
+## Homepage sources
 
-- **Usable Nudibranch Mascot**: Custom CSS art featuring the friendly sea slug character with distinctive blue and orange color scheme
-- **Responsive Design**: Mobile-first approach with fluid typography and flexible layouts
-- **Dark/Light Theme**: Theme switching with localStorage persistence and system preference detection
-- **Accessibility-First**: WCAG 2.1 AA+ compliance with keyboard navigation and screen reader support
-- **Performance Optimized**: Vanilla technologies only, no frameworks or heavy dependencies
+- `homepage/en.html`, `homepage/fo.html`, `homepage/da.html`: reviewed semantic HTML sources. Edit these, not generated homepages.
+- `styles/home/`: isolated brand tokens and responsive styles using Outfit and the authentic coloured offering marks.
+- `scripts/home.js`: navigation, language/query/hash continuity, learning examples and public brand-guide controls.
+- `assets/home/`: authentic artwork, published team portraits, fonts/licences and the curated partner/media downloads.
+- `build/homepage.js`: adds production routes, metadata, legal/resource links and content-hashed resources; generates `/index.html`, `/fo/index.html` and `/da/index.html`.
+- `build/public-output.js`: assembles only the intended public payload into `dist/`. The final nginx image copies this directory; authoring sources, OpenDesign drafts, proposed pricing, tests, local secrets and tooling stay outside the web root.
 
-## 🚀 Quick Start
+The homepage does not load the legacy stylesheet/components/i18n pipeline. Other pages retain it. This keeps the approved ink/paper design independent of legacy component rules.
 
-1. **Clone or download** the project files
-2. **Open `index.html`** in your web browser
-3. **Start developing** - no build process required!
+## Build and verify
 
-## 📁 Project Structure
+No package install or new dependencies are required. Node 22+ and Python's standard library are sufficient for build/regression checks.
 
-```
-usable-landing-page/
-├── index.html              # Main landing page
-├── styles/
-│   └── main.css           # Complete stylesheet with design system
-├── scripts/
-│   ├── main.js            # Main JavaScript functionality
-│   └── theme.js           # Theme switching system
-└── README.md              # This file
+```sh
+node build.js
+node build.js
+python3 -m unittest discover -s tests
+node --check scripts/home.js
+node --check scripts/campaign-attribution.js
+node --check scripts/web-analytics.js
 ```
 
-## 🎯 Key Sections
+The second build must report zero changed homepage outputs and zero versioned HTML updates. Shared legacy assets and homepage resources have content-derived cache keys. The build also refreshes `dist/`.
 
-- **Hero Section**: Features the Usable nudibranch mascot with main value proposition
-- **Target Audience**: Perfect for development teams of all sizes
-- **Problem/Solution**: The lost context problem and Usable's solution
-- **Knowledge Organization**: Fragment types and customization
-- **How It Works**: Three simple steps to get started
-- **Platform Features**: Complete team knowledge platform capabilities
-- **Integration**: Connect with your favorite tools
-- **Pricing**: Owner-centric pricing that scales
-- **FAQ**: Frequently asked questions
-- **Call to Action**: Ready to get started
+For production-equivalent verification:
 
-## 🎨 Design System
-
-### Color Palette
-- **Primary Blue**: `#2563eb` (Royal Blue from antennae)
-- **Primary Orange**: `#f97316` (Vibrant Orange from patterns)
-- **Light Blue**: `#87ceeb` (Sky Blue background)
-- **White**: `#ffffff` (Pure white body)
-
-### Typography
-- **Font Family**: Hanken Grotesk for body and headings, Outfit for the wordmark (with system font fallbacks)
-- **Fluid Typography**: Responsive font sizes using CSS clamp()
-- **Font Weights**: Light (300) to Extrabold (800)
-
-### Spacing System
-- **Base Unit**: 4px (0.25rem)
-- **Scale**: 4px, 8px, 12px, 16px, 20px, 24px, 32px, 40px, 48px, 64px, 80px, 96px, 128px
-
-## 🔧 Technical Features
-
-### CSS Architecture
-- **BEM Methodology**: Block__Element--Modifier naming convention
-- **CSS Custom Properties**: Theme variables for consistent design
-- **Mobile-First**: Responsive design starting from mobile
-- **Grid & Flexbox**: Modern layout techniques
-
-### JavaScript Features
-- **Theme Management**: Light/dark mode with localStorage
-- **Smooth Scrolling**: Anchor link navigation
-- **Mobile Menu**: Responsive navigation with animations
-- **FAQ Accordion**: Interactive FAQ section
-- **Accessibility**: Keyboard navigation and ARIA support
-
-### Performance
-- **No Dependencies**: Pure vanilla technologies
-- **Optimized Assets**: Minimal file sizes
-- **Progressive Enhancement**: Works without JavaScript
-- **Print Styles**: Optimized for printing
-
-## 🌐 Browser Support
-
-- **Modern Browsers**: Chrome, Firefox, Safari, Edge (latest versions)
-- **Mobile Browsers**: iOS Safari, Chrome Mobile, Samsung Internet
-- **Accessibility**: Screen readers, keyboard navigation, high contrast mode
-
-## 🎨 Customization
-
-### Colors
-Update the CSS custom properties in `styles/main.css`:
-
-```css
-:root {
-  --color-primary-blue: #2563eb;
-  --color-primary-orange: #f97316;
-  --color-primary-light-blue: #87ceeb;
-}
+```sh
+docker build -t usable-landing-page:verify .
+docker run --rm -p 127.0.0.1:8080:8080 usable-landing-page:verify
 ```
 
-### Typography
-Modify font variables:
+Use the container to verify `/healthz`, all three home routes, native downloads, legacy Faroese pages, canonical-host redirects and protected-path 404s. `scripts/dev_server.py` remains a legacy convenience; nginx is the routing authority.
 
-```css
-:root {
-  --font-family-primary: 'Your Font', sans-serif;
-  --font-size-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
-}
+## Public routes and language
+
+| Entry | Canonical destination |
+| --- | --- |
+| usable.dev | https://www.usable.dev/ |
+| usable.fo / www.usable.fo | https://www.usable.dev/fo/ |
+| Danish edition | https://www.usable.dev/da/ |
+
+Each homepage is fully rendered in its language without JavaScript. Language links preserve the current query and section; the Faroese-only newsletter falls back to contact in English/Danish. Saved homepage preferences reuse `usable-lang`; explicit language selection updates that preference. Analytics skips an intermediate root view during a saved-language redirect.
+
+Existing `/fo/<legacy-page>` rewrites and legacy runtime translations remain intact. Danish links to untranslated supporting/legal pages are labelled English. `/brand-kit`, `/media-kit` and their language-prefixed aliases lead to the current inline public brand guide.
+
+## Accounts, pricing and newsletter
+
+Use the approved full product names and neutral account actions: Open Usable Memory and Open Usable Chat. Signup/login start at the same product entry; no free-tier promise or proposed paid tariff is published on the new homepage. Distinct demo/organiser versus existing-user journeys remain where appropriate. Campaign continuity forwards only the established query allowlist, not arbitrary query data; account-entry events are distinct from legacy signup events.
+
+The Faroese newsletter uses a real link to `https://vilt.fo/#tidindabraev`. It does not collect or submit an address on this static site. The existing signup service, explicit consent, confirmation and unsubscribe remain authoritative. Do not proxy with a forged Origin, publish the old prototype form, or retire VILT before its service/signed links are migrated. No subscriber data, email or billing change is required for this homepage release.
+
+## Production release
+
+The real host is Fly.io app `usable-landing-page` in Amsterdam, not GitHub Pages. Pushing Git alone does not deploy. Use a reviewed Conventional Commit/PR and an exact clean committed source tree for deployment, so unrelated local modifications cannot leak into a release.
+
+```sh
+flyctl deploy -a usable-landing-page --now
 ```
 
-### Spacing
-Adjust the spacing scale:
+Fly authentication is user-scoped; never put its token in this repository or logs. Validate the final image, then verify the live canonical EN/FO/DA pages, script/style hashes, public media ZIP, old routes, aliases, analytics and protected-path 404s. Preserve the exact `www.usable.dev` UWA property and pinned tracker integrity; do not create a second Faroese analytics property.
 
-```css
-:root {
-  --spacing-4: 1rem;      /* 16px */
-  --spacing-8: 2rem;      /* 32px */
-}
-```
-
-## 📱 Responsive Breakpoints
-
-- **Mobile**: < 640px
-- **Tablet**: 640px - 1023px
-- **Desktop**: ≥ 1024px
-
-## ♿ Accessibility Features
-
-- **Semantic HTML**: Proper heading structure and landmarks
-- **ARIA Labels**: Screen reader support
-- **Keyboard Navigation**: Full keyboard accessibility
-- **Focus Management**: Visible focus indicators
-- **Color Contrast**: WCAG 2.1 AA+ compliant
-- **Reduced Motion**: Respects user preferences
-
-## 🚀 Deployment
-
-### Static Hosting
-Deploy to any static hosting service:
-
-- **Netlify**: Drag and drop the folder
-- **Vercel**: Connect your repository
-- **GitHub Pages**: Push to a repository
-- **AWS S3**: Upload files to S3 bucket
-
-### Local Development
-Run a local server for development:
-
-```bash
-# Python 3
-python -m http.server 8000
-
-# Node.js (if you have http-server installed)
-npx http-server
-
-# PHP
-php -S localhost:8000
-```
-
-## 🎨 Orlando's Design Philosophy
-
-This landing page follows Orlando's design principles:
-
-- **Consistency First**: Maintained design system across all components
-- **Simplicity Over Complexity**: Clean, focused design without unnecessary effects
-- **Accessibility First**: WCAG 2.1 AA+ compliance from the start
-- **Vanilla Technologies Only**: No frameworks, just pure HTML, CSS, and JavaScript
-- **Mobile-First Approach**: Design for mobile, enhance for larger screens
-- **Performance Conscious**: Optimized for speed and user experience
-
-## 📄 License
-
-This project is created for Usable. All rights reserved.
-
-## 🤝 Contributing
-
-This is a static landing page project. For modifications:
-
-1. Edit the HTML structure in `index.html`
-2. Update styles in `styles/main.css`
-3. Modify functionality in `scripts/` files
-4. Test across different devices and browsers
-5. Ensure accessibility compliance
-
----
-
-**Built with ❤️ using Orlando's design philosophy and BEM methodology**
-
+OpenDesign artifacts remain local review/source material under `opendesign/` and are excluded from deployment. Keep the pre-existing user changes in `translations/fo.json` separate from this release.

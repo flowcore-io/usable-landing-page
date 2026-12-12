@@ -1,0 +1,3 @@
+# Preserve the authentic imported artwork and font licence bytes/checksums.
+assets/home/**/*.svg whitespace=-blank-at-eol
+assets/home/**/OFL.txt whitespace=-blank-at-eol

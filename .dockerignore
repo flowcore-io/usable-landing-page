@@ -1,6 +1,5 @@
-# The Dockerfile copies the whole tree into the public nginx web root, so
-# anything left here becomes publicly reachable. Keep secrets and local
-# tooling out of the build context.
+# Build from source, then copy only the allowlisted dist/ public tree.
+# Private working material is excluded from the build context as well.
 
 # Secrets — never ship these
 .env
@@ -28,3 +27,8 @@ AGENTS.md
 *.log
 press-release-draft.docx
 tmp/
+opendesign/
+dist/
+.codex/
+.agents/
+.t3/

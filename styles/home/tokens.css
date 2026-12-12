@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/home/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --usable-blue: #347cbf;
+  --usable-amber: #fcaf2a;
+  --usable-ink: #06182b;
+  --usable-ink-secondary: #0a2440;
+  --usable-paper: #fbfaf7;
+  --usable-muted: #687684;
+  --font-brand: "Outfit", sans-serif;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --type-display: clamp(3.5rem, 7vw, 6.75rem);
+  --type-heading: clamp(2.25rem, 4vw, 3.5rem);
+  --type-subheading: 2rem;
+  --type-body: 1.0625rem;
+  --type-caption: 0.875rem;
+  --surface-primary: var(--usable-paper);
+  --surface-inverse: var(--usable-ink);
+  --text-primary: var(--usable-ink);
+  --text-inverse: var(--usable-paper);
+  --text-secondary: var(--usable-muted);
+  --accent-primary: var(--usable-blue);
+  --accent-action: var(--usable-amber);
+  --border-subtle: #d9dedf;
+  --h1: var(--type-display);
+  --h2: var(--type-heading);
+  --body: var(--type-body);
+  --caption: var(--type-caption);
+  --space-unit: 0.5rem;
+  --radius-control: 0.375rem;
+  --measure-wide: 77rem;
+}
