@@ -1,0 +1,56 @@
+{
+  "approved_design": "Usable EN/FO/DA OpenDesign, unified-entry revision, 12 December 2026",
+  "source_handbook_fragment": "0fd36069-4a98-41df-a279-3a68e601c6ec",
+  "identity_assets": "Authentic v1.1 colour masters; Outfit included unmodified with SIL OFL",
+  "source_design_plan_fragment": "cb9c6bb2-d0bf-450e-9b9d-be4ba7efc146",
+  "public_team_source": "https://vilt.fo/",
+  "portraits": [
+    {
+      "name": "Ólavur",
+      "file": "assets/home/team/team-olavur-480.webp",
+      "sha256": "945bfe82f8f348bd5f6825771288460b23f915cb1467777ea8f7fdc2c959bbd9"
+    },
+    {
+      "name": "Julius",
+      "file": "assets/home/team/team-julius-480.webp",
+      "sha256": "66fcd54aab4558b567e8cc7a0445b6d69e00e3431910881300e963bcbc0ec108"
+    },
+    {
+      "name": "Brian",
+      "file": "assets/home/team/team-brian-480.webp",
+      "sha256": "e11a3e7f3e8795651bb86da8d242a13905de9d53111f920c5c57119e4d0764fb"
+    },
+    {
+      "name": "Jóhann",
+      "file": "assets/home/team/team-johann-480.webp",
+      "sha256": "390e39706013c2e3930b97982d90b432b1134278a6a3ab90266f36b5c472de75"
+    },
+    {
+      "name": "Jaspur",
+      "file": "assets/home/team/team-jaspur-480.webp",
+      "sha256": "7a96d7a5a823d8054d99fe020a7d7a0f1d1bb305406004bc450f450914ac3d60"
+    },
+    {
+      "name": "Hanna",
+      "file": "assets/home/team/team-hanna-480.webp",
+      "sha256": "5522f1621acfa1c6a8271fd3cae092bb0040943bedd0f4a91551890995b374c2"
+    },
+    {
+      "name": "Óðin",
+      "file": "assets/home/team/team-odin-480.webp",
+      "sha256": "1110c54bd525bda6ad02f30abf76738e97b284596d3cc32b4fa5fb9214e5fd32"
+    },
+    {
+      "name": "Bergur",
+      "file": "assets/home/team/team-bergur-480.webp",
+      "sha256": "1eb497771569afb58a885f4f1ab6a84308242598716b2ba5500a3f49257e26a0"
+    },
+    {
+      "name": "Baldur",
+      "file": "assets/home/team/team-baldur-480.webp",
+      "sha256": "0ce2e372fbe1739164b95184c4fa9ccb78d1d88719b6c60e481d2fc416b11edc"
+    }
+  ],
+  "pricing": "Future proposals are not public page or entitlement inputs",
+  "newsletter": "Existing public signup at vilt.fo, no transplanted prototype form or origin spoofing"
+}

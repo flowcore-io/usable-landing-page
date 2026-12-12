@@ -6,6 +6,7 @@
   // Faroese entry URLs permanently redirect to the canonical host. Keep the
   // analytics property single-host and leave local/preview hosts untracked.
   if (hostname !== TRACKED_HOSTNAME) return;
+  if (document.documentElement?.dataset?.localeRedirecting === 'true') return;
 
   const tracker = document.createElement('script');
   tracker.async = true;

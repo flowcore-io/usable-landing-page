@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-12T10:18:55.305984+00:00",
+  "fields": 9,
+  "service": "Raettles fo-to-fo",
+  "batches": [
+    {
+      "corrected": {
+        "resources": "Meiri kunning",
+        "docs": "Vegleiðingar (á enskum)",
+        "api": "API-vegleiðing (á enskum)",
+        "guide": "Teng vitlíkisamboð (auth.md, á enskum)",
+        "pricing": "Prísar"
+      },
+      "responseSha256": "0bf90bddc251d7f1d9aa3f9cf80d274a496522ed2acb6a1fb57cc7296b41cfb9"
+    },
+    {
+      "corrected": {
+        "contact": "Samband",
+        "subscription": "Haldstreytir",
+        "refund": "Afturgjald og veiting",
+        "newsletter_note": "Tilmeldingin fer fram á vilt.fo og verður váttað við telduposti."
+      },
+      "responseSha256": "9c88488b5530d67eaa1508cef8f14fbd05dd0bf6fbcade647a00cec1fc97fb20"
+    }
+  ],
+  "adopted": [
+    "Meiri kunning",
+    "Prísar"
+  ],
+  "result": "pass"
+}

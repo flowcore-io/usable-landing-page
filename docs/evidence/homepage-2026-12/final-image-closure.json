@@ -1,0 +1,537 @@
+{
+  "checkedAt": "2026-12-12T10:36:45.851Z",
+  "base": "http://127.0.0.1:58236",
+  "checks": [
+    {
+      "lang": "en",
+      "width": 320,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "en",
+      "width": 1150,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "en",
+      "width": 1151,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "fo",
+      "width": 320,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "fo",
+      "width": 390,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "fo",
+      "width": 768,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "fo",
+      "width": 1024,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "fo",
+      "width": 1150,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "fo",
+      "width": 1151,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "fo",
+      "width": 1440,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "da",
+      "width": 320,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "da",
+      "width": 390,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "da",
+      "width": 768,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "da",
+      "width": 1024,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "da",
+      "width": 1150,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "da",
+      "width": 1151,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    },
+    {
+      "lang": "da",
+      "width": 1440,
+      "pass": true,
+      "details": {
+        "links": [
+          {
+            "text": "English",
+            "width": 44,
+            "height": 44
+          },
+          {
+            "text": "Føroyskt",
+            "width": 49.40625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 44,
+            "height": 44
+          }
+        ],
+        "overflow": 0
+      }
+    }
+  ],
+  "servedHashes": {
+    "/": "c44c540cfa7eb300ea428e0a96ad50c1189d3f642f25d9ce93b6e833a16868d6",
+    "/fo/": "239ded7a16232f85d2b79a4d504527b7b5440336ebe76bea39b8b522314f0e6c",
+    "/da/": "bb4024315756b6145baaa88fd8e0d0e684ece2df740e3e508d6be479e793a4dd"
+  },
+  "result": "pass"
+}

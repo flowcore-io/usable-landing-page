@@ -1,0 +1,2546 @@
+{
+  "checkedAt": "2026-12-12T10:29:43.655Z",
+  "result": "fail",
+  "scope": "Independent production-equivalent read-only review; no live auth, subscription, mail, deployment or source edits",
+  "checks": [
+    {
+      "name": "en nginx exact built HTML",
+      "pass": true,
+      "details": {
+        "status": 200,
+        "sha256": "d1307f928b3f7da79bf56929bba25a6eb14f4736cddb42ce1a2eed50a815500d",
+        "cache": "no-cache"
+      }
+    },
+    {
+      "name": "en/320 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "en",
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "en/320 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "en/320 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "en/320 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "en/390 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "en/390 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "en/390 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "en/390 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "en/768 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "en",
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "en/768 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "en/768 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "en/768 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "en/1024 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "en",
+        "width": 1024,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "en/1024 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "en/1024 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "en/1024 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "en/1150 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "en",
+        "width": 1150,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "en/1150 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "en/1150 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "en/1150 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "en/1151 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "en",
+        "width": 1151,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "en/1151 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "en/1440 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "en/1440 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "en learning stage 1",
+      "pass": true
+    },
+    {
+      "name": "en learning stage 2",
+      "pass": true
+    },
+    {
+      "name": "en learning stage 3",
+      "pass": true
+    },
+    {
+      "name": "en learning keyboard End",
+      "pass": true
+    },
+    {
+      "name": "en learning keyboard Home",
+      "pass": true
+    },
+    {
+      "name": "en learning keyboard ArrowUp",
+      "pass": true
+    },
+    {
+      "name": "en learning keyboard ArrowDown",
+      "pass": true
+    },
+    {
+      "name": "en canonical, hreflang and honest schema",
+      "pass": true,
+      "details": {
+        "canonical": "https://www.usable.dev/",
+        "alternate": [
+          [
+            "en",
+            "https://www.usable.dev/"
+          ],
+          [
+            "fo",
+            "https://www.usable.dev/fo/"
+          ],
+          [
+            "da",
+            "https://www.usable.dev/da/"
+          ],
+          [
+            "x-default",
+            "https://www.usable.dev/"
+          ]
+        ],
+        "schema": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.usable.dev/#organisation",
+              "name": "Usable",
+              "url": "https://www.usable.dev/",
+              "logo": "https://www.usable.dev/assets/home/media-kit/logos/usable-dark.png"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.usable.dev/#website",
+              "name": "Usable",
+              "url": "https://www.usable.dev/",
+              "publisher": {
+                "@id": "https://www.usable.dev/#organisation"
+              },
+              "inLanguage": [
+                "en",
+                "fo",
+                "da"
+              ]
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://www.usable.dev/#webpage",
+              "url": "https://www.usable.dev/",
+              "name": "Usable — Never start from scratch twice",
+              "description": "Governed organisational memory, conversational AI and expert help. Build on what your organisation has already learned.",
+              "inLanguage": "en",
+              "isPartOf": {
+                "@id": "https://www.usable.dev/#website"
+              }
+            }
+          ]
+        },
+        "noindex": false,
+        "forms": 0,
+        "resource": [
+          {
+            "href": "https://usable.dev/docs",
+            "text": "Documentation"
+          },
+          {
+            "href": "https://usable.dev/docs/api-reference",
+            "text": "API reference"
+          },
+          {
+            "href": "/blog/connect-an-ai-agent-to-usable-with-auth-md",
+            "text": "Connect AI tools (auth.md)"
+          },
+          {
+            "href": "/pricing",
+            "text": "Pricing"
+          },
+          {
+            "href": "/contact",
+            "text": "Contact"
+          },
+          {
+            "href": "https://usable.dev/",
+            "text": "usable.dev"
+          },
+          {
+            "href": "#team",
+            "text": "Meet the team"
+          },
+          {
+            "href": "#brand-guide",
+            "text": "Brand guide"
+          },
+          {
+            "href": "https://www.usable.dev/privacy",
+            "text": "Privacy"
+          },
+          {
+            "href": "https://www.usable.dev/terms",
+            "text": "Terms"
+          },
+          {
+            "href": "/subscription-terms",
+            "text": "Subscription terms"
+          },
+          {
+            "href": "/refund-and-fulfillment",
+            "text": "Refund and fulfilment"
+          }
+        ]
+      }
+    },
+    {
+      "name": "en newsletter production safety",
+      "pass": true,
+      "details": {
+        "forms": 0
+      }
+    },
+    {
+      "name": "en native download usable-media-kit-v1.1.zip",
+      "pass": true,
+      "details": {
+        "name": "usable-media-kit-v1.1.zip",
+        "sha256": "5a98a1e86515af9d305f271de076d99554fb7d22e77a00cc648b21200321e5cb",
+        "bytes": 776906
+      }
+    },
+    {
+      "name": "en native download memory-colour.svg",
+      "pass": true,
+      "details": {
+        "name": "memory-colour.svg",
+        "sha256": "26bb1ca53ba9fdeddcf78dee2ecaad8ad2a171dc5cb186cc5f490addfcdf8bf9",
+        "bytes": 4205
+      }
+    },
+    {
+      "name": "en native download chat-colour.png",
+      "pass": true,
+      "details": {
+        "name": "chat-colour.png",
+        "sha256": "28b7c1a7fd2805d9ea7b4bbb3784e0e9239ce098643b9c091ed154de53751ba8",
+        "bytes": 68706
+      }
+    },
+    {
+      "name": "en HEX clipboard success",
+      "pass": true
+    },
+    {
+      "name": "en HEX clipboard fallback",
+      "pass": true
+    },
+    {
+      "name": "en footer opens native guide",
+      "pass": true
+    },
+    {
+      "name": "fo nginx exact built HTML",
+      "pass": true,
+      "details": {
+        "status": 200,
+        "sha256": "a8070f79832f38c4318643891e5fb3b2a1d834d43f7ef9f225aae1b9e226ed31",
+        "cache": "no-cache"
+      }
+    },
+    {
+      "name": "fo/320 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "fo",
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "fo/320 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "fo/320 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "fo/320 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "fo/390 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "fo",
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "fo/390 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "fo/390 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "fo/390 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "fo/768 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "fo",
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "fo/768 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "fo/768 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "fo/768 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "fo/1024 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "fo",
+        "width": 1024,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "fo/1024 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "fo/1024 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "fo/1024 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "fo/1150 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "fo",
+        "width": 1150,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "fo/1150 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "fo/1150 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "fo/1150 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "fo/1151 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "fo",
+        "width": 1151,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "fo/1151 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "fo/1440 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "fo",
+        "width": 1440,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "fo/1440 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "fo learning stage 1",
+      "pass": true
+    },
+    {
+      "name": "fo learning stage 2",
+      "pass": true
+    },
+    {
+      "name": "fo learning stage 3",
+      "pass": true
+    },
+    {
+      "name": "fo learning keyboard End",
+      "pass": true
+    },
+    {
+      "name": "fo learning keyboard Home",
+      "pass": true
+    },
+    {
+      "name": "fo learning keyboard ArrowUp",
+      "pass": true
+    },
+    {
+      "name": "fo learning keyboard ArrowDown",
+      "pass": true
+    },
+    {
+      "name": "fo canonical, hreflang and honest schema",
+      "pass": true,
+      "details": {
+        "canonical": "https://www.usable.dev/fo/",
+        "alternate": [
+          [
+            "en",
+            "https://www.usable.dev/"
+          ],
+          [
+            "fo",
+            "https://www.usable.dev/fo/"
+          ],
+          [
+            "da",
+            "https://www.usable.dev/da/"
+          ],
+          [
+            "x-default",
+            "https://www.usable.dev/"
+          ]
+        ],
+        "schema": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.usable.dev/#organisation",
+              "name": "Usable",
+              "url": "https://www.usable.dev/",
+              "logo": "https://www.usable.dev/assets/home/media-kit/logos/usable-dark.png"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.usable.dev/#website",
+              "name": "Usable",
+              "url": "https://www.usable.dev/",
+              "publisher": {
+                "@id": "https://www.usable.dev/#organisation"
+              },
+              "inLanguage": [
+                "en",
+                "fo",
+                "da"
+              ]
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://www.usable.dev/fo/#webpage",
+              "url": "https://www.usable.dev/fo/",
+              "name": "Usable — Byrja ongantíð frá botni tvær ferðir",
+              "description": "Stýrt felags minni, samrøður við vitlíki og serkøn hjálp. Bygg víðari á tað, sum tín organisatión longu hevur lært.",
+              "inLanguage": "fo",
+              "isPartOf": {
+                "@id": "https://www.usable.dev/#website"
+              }
+            }
+          ]
+        },
+        "noindex": false,
+        "forms": 0,
+        "newsletter": "https://vilt.fo/#tidindabraev",
+        "resource": [
+          {
+            "href": "https://usable.dev/docs",
+            "text": "Vegleiðingar (á enskum)"
+          },
+          {
+            "href": "https://usable.dev/docs/api-reference",
+            "text": "API-vegleiðing (á enskum)"
+          },
+          {
+            "href": "/blog/connect-an-ai-agent-to-usable-with-auth-md",
+            "text": "Teng vitlíkisamboð (auth.md, á enskum)"
+          },
+          {
+            "href": "/fo/pricing",
+            "text": "Prísar"
+          },
+          {
+            "href": "/fo/contact",
+            "text": "Samband"
+          },
+          {
+            "href": "https://usable.fo/",
+            "text": "usable.fo"
+          },
+          {
+            "href": "#team",
+            "text": "Hitt toymið"
+          },
+          {
+            "href": "#tidindabraev",
+            "text": "Tekna teg til tíðindabrævið"
+          },
+          {
+            "href": "#brand-guide",
+            "text": "Sniðhandbók"
+          },
+          {
+            "href": "https://www.usable.dev/fo/privacy",
+            "text": "Dátuvernd"
+          },
+          {
+            "href": "https://www.usable.dev/fo/terms",
+            "text": "Treytir"
+          },
+          {
+            "href": "/fo/subscription-terms",
+            "text": "Haldstreytir"
+          },
+          {
+            "href": "/fo/refund-and-fulfillment",
+            "text": "Afturgjald og veiting"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fo newsletter production safety",
+      "pass": true,
+      "details": {
+        "forms": 0,
+        "newsletter": "https://vilt.fo/#tidindabraev"
+      }
+    },
+    {
+      "name": "fo native download usable-media-kit-v1.1.zip",
+      "pass": true,
+      "details": {
+        "name": "usable-media-kit-v1.1.zip",
+        "sha256": "5a98a1e86515af9d305f271de076d99554fb7d22e77a00cc648b21200321e5cb",
+        "bytes": 776906
+      }
+    },
+    {
+      "name": "fo native download memory-colour.svg",
+      "pass": true,
+      "details": {
+        "name": "memory-colour.svg",
+        "sha256": "26bb1ca53ba9fdeddcf78dee2ecaad8ad2a171dc5cb186cc5f490addfcdf8bf9",
+        "bytes": 4205
+      }
+    },
+    {
+      "name": "fo native download chat-colour.png",
+      "pass": true,
+      "details": {
+        "name": "chat-colour.png",
+        "sha256": "28b7c1a7fd2805d9ea7b4bbb3784e0e9239ce098643b9c091ed154de53751ba8",
+        "bytes": 68706
+      }
+    },
+    {
+      "name": "fo HEX clipboard success",
+      "pass": true
+    },
+    {
+      "name": "fo HEX clipboard fallback",
+      "pass": true
+    },
+    {
+      "name": "fo footer opens native guide",
+      "pass": true
+    },
+    {
+      "name": "da nginx exact built HTML",
+      "pass": true,
+      "details": {
+        "status": 200,
+        "sha256": "1c61d418251d13ca521f97e9abe50913bb5eaaa39eff84d7abd58f83d5470d39",
+        "cache": "no-cache"
+      }
+    },
+    {
+      "name": "da/320 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "da",
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "da/320 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "da/320 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "da/320 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "da/390 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "da",
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "da/390 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "da/390 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "da/390 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "da/768 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "da",
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "da/768 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "da/768 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "da/768 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "da/1024 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "da",
+        "width": 1024,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "da/1024 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "da/1024 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "da/1024 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "da/1150 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "da",
+        "width": 1150,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "da/1150 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "da/1150 mobile menu opens",
+      "pass": true
+    },
+    {
+      "name": "da/1150 Escape closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "da/1151 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "da",
+        "width": 1151,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "da/1151 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "da/1440 layout, images, font and targets",
+      "pass": false,
+      "details": {
+        "lang": "da",
+        "width": 1440,
+        "overflow": 0,
+        "broken": [],
+        "font": "Outfit, sans-serif",
+        "fontLoaded": true,
+        "h1": 1,
+        "primary": 3,
+        "secondary": 4,
+        "names": [
+          "Ólavur",
+          "Julius",
+          "Brian",
+          "Jóhann",
+          "Jaspur",
+          "Hanna",
+          "Óðin",
+          "Bergur",
+          "Baldur"
+        ],
+        "undersized": [
+          {
+            "text": "English",
+            "width": 40.765625,
+            "height": 44
+          },
+          {
+            "text": "Dansk",
+            "width": 36.328125,
+            "height": 44
+          }
+        ],
+        "outside": []
+      }
+    },
+    {
+      "name": "da/1440 public guide layout",
+      "pass": true,
+      "details": {
+        "overflow": 0,
+        "open": true,
+        "broken": [],
+        "targets": [],
+        "colours": [
+          "rgb(52, 124, 191)",
+          "rgb(252, 175, 42)",
+          "rgb(6, 24, 43)",
+          "rgb(251, 250, 247)"
+        ]
+      }
+    },
+    {
+      "name": "da learning stage 1",
+      "pass": true
+    },
+    {
+      "name": "da learning stage 2",
+      "pass": true
+    },
+    {
+      "name": "da learning stage 3",
+      "pass": true
+    },
+    {
+      "name": "da learning keyboard End",
+      "pass": true
+    },
+    {
+      "name": "da learning keyboard Home",
+      "pass": true
+    },
+    {
+      "name": "da learning keyboard ArrowUp",
+      "pass": true
+    },
+    {
+      "name": "da learning keyboard ArrowDown",
+      "pass": true
+    },
+    {
+      "name": "da canonical, hreflang and honest schema",
+      "pass": true,
+      "details": {
+        "canonical": "https://www.usable.dev/da/",
+        "alternate": [
+          [
+            "en",
+            "https://www.usable.dev/"
+          ],
+          [
+            "fo",
+            "https://www.usable.dev/fo/"
+          ],
+          [
+            "da",
+            "https://www.usable.dev/da/"
+          ],
+          [
+            "x-default",
+            "https://www.usable.dev/"
+          ]
+        ],
+        "schema": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.usable.dev/#organisation",
+              "name": "Usable",
+              "url": "https://www.usable.dev/",
+              "logo": "https://www.usable.dev/assets/home/media-kit/logos/usable-dark.png"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.usable.dev/#website",
+              "name": "Usable",
+              "url": "https://www.usable.dev/",
+              "publisher": {
+                "@id": "https://www.usable.dev/#organisation"
+              },
+              "inLanguage": [
+                "en",
+                "fo",
+                "da"
+              ]
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://www.usable.dev/da/#webpage",
+              "url": "https://www.usable.dev/da/",
+              "name": "Usable — Start aldrig helt forfra to gange",
+              "description": "Organisatorisk hukommelse med klare rammer, samtaler med AI og hjælp fra eksperter. Byg videre på det, din organisation allerede har lært.",
+              "inLanguage": "da",
+              "isPartOf": {
+                "@id": "https://www.usable.dev/#website"
+              }
+            }
+          ]
+        },
+        "noindex": false,
+        "forms": 0,
+        "resource": [
+          {
+            "href": "https://usable.dev/docs",
+            "text": "Dokumentation (engelsk)"
+          },
+          {
+            "href": "https://usable.dev/docs/api-reference",
+            "text": "API-reference (engelsk)"
+          },
+          {
+            "href": "/blog/connect-an-ai-agent-to-usable-with-auth-md",
+            "text": "Forbind AI-værktøjer (auth.md, engelsk)"
+          },
+          {
+            "href": "/pricing",
+            "text": "Priser (engelsk)"
+          },
+          {
+            "href": "/contact",
+            "text": "Kontakt (engelsk)"
+          },
+          {
+            "href": "https://usable.dev/",
+            "text": "usable.dev"
+          },
+          {
+            "href": "#team",
+            "text": "Mød teamet"
+          },
+          {
+            "href": "#brand-guide",
+            "text": "Designguide"
+          },
+          {
+            "href": "https://www.usable.dev/privacy",
+            "text": "Privatlivspolitik (engelsk)"
+          },
+          {
+            "href": "https://www.usable.dev/terms",
+            "text": "Vilkår (engelsk)"
+          },
+          {
+            "href": "/subscription-terms",
+            "text": "Abonnementsvilkår (engelsk)"
+          },
+          {
+            "href": "/refund-and-fulfillment",
+            "text": "Tilbagebetaling og levering (engelsk)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "da newsletter production safety",
+      "pass": true,
+      "details": {
+        "forms": 0
+      }
+    },
+    {
+      "name": "DA supporting/legal links labelled English",
+      "pass": true,
+      "details": [
+        {
+          "href": "https://usable.dev/docs",
+          "text": "Dokumentation (engelsk)"
+        },
+        {
+          "href": "https://usable.dev/docs/api-reference",
+          "text": "API-reference (engelsk)"
+        },
+        {
+          "href": "/blog/connect-an-ai-agent-to-usable-with-auth-md",
+          "text": "Forbind AI-værktøjer (auth.md, engelsk)"
+        },
+        {
+          "href": "/pricing",
+          "text": "Priser (engelsk)"
+        },
+        {
+          "href": "/contact",
+          "text": "Kontakt (engelsk)"
+        },
+        {
+          "href": "https://usable.dev/",
+          "text": "usable.dev"
+        },
+        {
+          "href": "#team",
+          "text": "Mød teamet"
+        },
+        {
+          "href": "#brand-guide",
+          "text": "Designguide"
+        },
+        {
+          "href": "https://www.usable.dev/privacy",
+          "text": "Privatlivspolitik (engelsk)"
+        },
+        {
+          "href": "https://www.usable.dev/terms",
+          "text": "Vilkår (engelsk)"
+        },
+        {
+          "href": "/subscription-terms",
+          "text": "Abonnementsvilkår (engelsk)"
+        },
+        {
+          "href": "/refund-and-fulfillment",
+          "text": "Tilbagebetaling og levering (engelsk)"
+        }
+      ]
+    },
+    {
+      "name": "da native download usable-media-kit-v1.1.zip",
+      "pass": true,
+      "details": {
+        "name": "usable-media-kit-v1.1.zip",
+        "sha256": "5a98a1e86515af9d305f271de076d99554fb7d22e77a00cc648b21200321e5cb",
+        "bytes": 776906
+      }
+    },
+    {
+      "name": "da native download memory-colour.svg",
+      "pass": true,
+      "details": {
+        "name": "memory-colour.svg",
+        "sha256": "26bb1ca53ba9fdeddcf78dee2ecaad8ad2a171dc5cb186cc5f490addfcdf8bf9",
+        "bytes": 4205
+      }
+    },
+    {
+      "name": "da native download chat-colour.png",
+      "pass": true,
+      "details": {
+        "name": "chat-colour.png",
+        "sha256": "28b7c1a7fd2805d9ea7b4bbb3784e0e9239ce098643b9c091ed154de53751ba8",
+        "bytes": 68706
+      }
+    },
+    {
+      "name": "da HEX clipboard success",
+      "pass": true
+    },
+    {
+      "name": "da HEX clipboard fallback",
+      "pass": true
+    },
+    {
+      "name": "da footer opens native guide",
+      "pass": true
+    },
+    {
+      "name": "Homepage never requests film assets",
+      "pass": true,
+      "details": {
+        "localRequestCount": 504
+      }
+    },
+    {
+      "name": "language en->fo preserves query/hash",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/fo/?utm_source=qa&variant=b&private_key=excluded#team"
+    },
+    {
+      "name": "language en->da preserves query/hash",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/da/?utm_source=qa&variant=b&private_key=excluded#team"
+    },
+    {
+      "name": "language fo->en preserves query/hash",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/?utm_source=qa&variant=b&private_key=excluded#team"
+    },
+    {
+      "name": "language fo->da preserves query/hash",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/da/?utm_source=qa&variant=b&private_key=excluded#team"
+    },
+    {
+      "name": "language da->en preserves query/hash",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/?utm_source=qa&variant=b&private_key=excluded#team"
+    },
+    {
+      "name": "language da->fo preserves query/hash",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/fo/?utm_source=qa&variant=b&private_key=excluded#team"
+    },
+    {
+      "name": "FO newsletter->en contact fallback",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/?utm_campaign=qa#contact"
+    },
+    {
+      "name": "FO newsletter->da contact fallback",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/da/?utm_campaign=qa#contact"
+    },
+    {
+      "name": "saved fo root redirect",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/fo/?utm_source=saved#brand-guide"
+    },
+    {
+      "name": "saved da root redirect",
+      "pass": true,
+      "details": "http://127.0.0.1:57816/da/?utm_source=saved#brand-guide"
+    },
+    {
+      "name": "Explicit English survives saved FO and reload",
+      "pass": true
+    },
+    {
+      "name": "Mobile to desktop resize closes menu",
+      "pass": true
+    },
+    {
+      "name": "Desktop to mobile leaves menu collapsed",
+      "pass": true
+    },
+    {
+      "name": "Blocked localStorage leaves native language/query/hash usable",
+      "pass": true
+    },
+    {
+      "name": "en/memory neutral unified entry",
+      "pass": true,
+      "details": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "en/memory account click blocked before external service",
+      "pass": true
+    },
+    {
+      "name": "en/memory neutral unified entry",
+      "pass": true,
+      "details": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "en/memory intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "en/chat neutral unified entry",
+      "pass": true,
+      "details": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "en/chat intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "en/analytics neutral unified entry",
+      "pass": true,
+      "details": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "en/analytics intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fo/memory neutral unified entry",
+      "pass": true,
+      "details": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "fo/memory intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fo/chat neutral unified entry",
+      "pass": true,
+      "details": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "fo/chat intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fo/analytics neutral unified entry",
+      "pass": true,
+      "details": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "fo/analytics intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "da/memory neutral unified entry",
+      "pass": true,
+      "details": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "da/memory intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "da/chat neutral unified entry",
+      "pass": true,
+      "details": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "da/chat intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://chat.usable.dev/api/auth/signin?callbackUrl=%2Fchat&utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "da/analytics neutral unified entry",
+      "pass": true,
+      "details": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a"
+    },
+    {
+      "name": "da/analytics intercepted external GET and unified event",
+      "pass": true,
+      "details": {
+        "url": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+        "method": "GET",
+        "events": [
+          {
+            "destination": "https://web-analytics.usable.dev/auth/signin?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+            "campaign": {
+              "utm_source": "qa",
+              "utm_medium": "test",
+              "utm_campaign": "brand",
+              "variant": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "en no-JS readable content, native navigation, all learning panels and guide",
+      "pass": true,
+      "details": {
+        "lang": "en",
+        "h1": "Never startfrom scratchtwice.",
+        "navigation": "flex",
+        "panels": 3,
+        "links": [
+          "/",
+          "/fo/",
+          "/da/",
+          "/",
+          "/fo/",
+          "/da/"
+        ],
+        "over": 0,
+        "accounts": [
+          "https://usable.dev/login",
+          "https://chat.usable.dev/api/auth/signin?callbackUrl=/chat",
+          "http://127.0.0.1:57816/#contact",
+          "https://flowcore.io/",
+          "https://flowcore.com/",
+          "https://umsokn.com/contact",
+          "https://umsokn.com/auth/signin",
+          "mailto:hello@usable.dev?subject=Hosting%20an%20event%20with%20Luttaka",
+          "https://www.luttaka.com/my",
+          "https://web-analytics.usable.dev/auth/signin"
+        ]
+      }
+    },
+    {
+      "name": "en no-JS native FO link",
+      "pass": true
+    },
+    {
+      "name": "fo no-JS readable content, native navigation, all learning panels and guide",
+      "pass": true,
+      "details": {
+        "lang": "fo",
+        "h1": "Byrja ongantíðfrá botnitvær ferðir.",
+        "navigation": "flex",
+        "panels": 3,
+        "links": [
+          "/",
+          "/fo/",
+          "/da/",
+          "/",
+          "/fo/",
+          "/da/"
+        ],
+        "over": 0,
+        "accounts": [
+          "https://usable.dev/login",
+          "https://chat.usable.dev/api/auth/signin?callbackUrl=/chat",
+          "http://127.0.0.1:57816/fo/#contact",
+          "https://flowcore.io/",
+          "https://flowcore.com/",
+          "https://umsokn.com/contact",
+          "https://umsokn.com/auth/signin",
+          "mailto:hello@usable.dev?subject=Hosting%20an%20event%20with%20Luttaka",
+          "https://www.luttaka.com/my",
+          "https://web-analytics.usable.dev/auth/signin"
+        ]
+      }
+    },
+    {
+      "name": "fo no-JS native FO link",
+      "pass": true
+    },
+    {
+      "name": "da no-JS readable content, native navigation, all learning panels and guide",
+      "pass": true,
+      "details": {
+        "lang": "da",
+        "h1": "Start aldrighelt forfrato gange.",
+        "navigation": "flex",
+        "panels": 3,
+        "links": [
+          "/",
+          "/fo/",
+          "/da/",
+          "/",
+          "/fo/",
+          "/da/"
+        ],
+        "over": 0,
+        "accounts": [
+          "https://usable.dev/login",
+          "https://chat.usable.dev/api/auth/signin?callbackUrl=/chat",
+          "http://127.0.0.1:57816/da/#contact",
+          "https://flowcore.io/",
+          "https://flowcore.com/",
+          "https://umsokn.com/contact",
+          "https://umsokn.com/auth/signin",
+          "mailto:hello@usable.dev?subject=Hosting%20an%20event%20with%20Luttaka",
+          "https://www.luttaka.com/my",
+          "https://web-analytics.usable.dev/auth/signin"
+        ]
+      }
+    },
+    {
+      "name": "da no-JS native FO link",
+      "pass": true
+    },
+    {
+      "name": "Legacy /fo/privacy remains Faroese",
+      "pass": true,
+      "details": "Privatlívspolitikkur"
+    },
+    {
+      "name": "No runtime JavaScript errors",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "Independent HTTP canonical pages, legacy and protected paths",
+      "pass": true,
+      "details": [
+        {
+          "route": "/",
+          "status": 200
+        },
+        {
+          "route": "/fo/",
+          "status": 200
+        },
+        {
+          "route": "/da/",
+          "status": 200
+        },
+        {
+          "route": "/pricing",
+          "status": 200
+        },
+        {
+          "route": "/fo/privacy",
+          "status": 200
+        },
+        {
+          "route": "/da/media-kit?review=1",
+          "status": 301,
+          "location": "/da/?review=1#brand-guide"
+        },
+        {
+          "route": "/.env.local",
+          "status": 404
+        },
+        {
+          "route": "/homepage/en.html",
+          "status": 404
+        },
+        {
+          "route": "/opendesign/index.html",
+          "status": 404
+        },
+        {
+          "route": "/build/homepage.js",
+          "status": 404
+        },
+        {
+          "route": "/scripts/dev_server.py",
+          "status": 404
+        },
+        {
+          "route": "/AGENTS.md",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "name": "Served sitemap includes three canonical homes",
+      "pass": true,
+      "details": {
+        "sha256": "94cc9a8f65682f1e79870588f2a6c88be9d415a59410c1c521b2f096e6a03ea0"
+      }
+    },
+    {
+      "name": "Host redirects retain campaign",
+      "pass": true,
+      "details": [
+        {
+          "host": "usable.dev",
+          "status": 308,
+          "location": "https://www.usable.dev/?utm_source=review"
+        },
+        {
+          "host": "www.usable.fo",
+          "status": 308,
+          "location": "https://www.usable.dev/fo/?utm_source=review"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "footer-language-target-width",
+      "severity": "minor",
+      "name": "Footer language links below44px minimum width",
+      "details": {
+        "English": 40.765625,
+        "Dansk": 36.328125,
+        "height": 44,
+        "viewports": 21,
+        "files": [
+          "styles/home/landing.css"
+        ],
+        "resolution": "Parent notified and will add min-width:44px, rebuild and verify. Reviewed image remains unchanged."
+      }
+    }
+  ],
+  "originalFindings": [
+    {
+      "id": "footer-language-target-width",
+      "severity": "minor",
+      "files": [
+        "styles/home/landing.css"
+      ],
+      "description": "Footer English and Dansk language links are40.77px and36.33px wide, below required44px; height44px, no overlap/overflow.",
+      "occurrences": 21
+    }
+  ],
+  "objections": [
+    "Release requires the parent to verify the promised footer-language minimum-width fix in the final rebuilt image."
+  ],
+  "harnessNotes": [
+    "Initial safe external navigation abort replaced Chromium document with an error page. Harness timeout is a verifier issue; remaining checks use isolated pages and no live auth request."
+  ],
+  "codeHashes": {
+    "README.md": "aa8c24099c020b5ca349ab73666da8e0f97f309a6c0ac41289de93ab79dcb0c5",
+    "build.js": "178e258a09cd58cf4506467a8a4756c16fdbe44950b2b91463b788a0daa85413",
+    "build/homepage.js": "d83d93294da9bd22c7debe3d7f8b3fa89b6fd5fc409e51a8d9eeaa08833197cc",
+    "build/public-output.js": "28b7705fa57ae537fa8f693c5e53582dc9d50a81df58c82714baa39314746611",
+    "nginx.conf": "f87db43113fd75870cb4133b3bab81bee3e407204d17e0a6597774bd6b3832a2",
+    "Dockerfile": "c2df6c5781188befd7ac189faca1444d11da1de0dda7af3316a4da0d31a1c65f",
+    ".dockerignore": "b3e1d06a07c038550afa72608bc0bd0ebc7f6ca3ba1bea68b27033fa1d2aab8d",
+    "scripts/home.js": "09df24cb684fc8ea53e2036f17ffa2b85b7b4b7c752920afd325d4cf11e41d8f",
+    "scripts/campaign-attribution.js": "f890b6634a73627dc620eef03f370f470c6a1f5d801221d47e74dfb9298d924d",
+    "scripts/web-analytics.js": "bfabedbec4014274fad52d243179adcbf6ba1e025757a74db42ed92f92f6e100",
+    "styles/home/tokens.css": "8ad7699983e1a72cbe738a82608fd2a836ff9126d6fb227ad6f373e2d09bc8af",
+    "styles/home/landing.css": "a9401560c03f792c4e6470de2e47932005ba8fba0d5e62960743937a730781e8",
+    "styles/home/home.min.css": "1a5abc93b6d5fe6b056a33fca31566c785db18895636c12f064654243eb02d81",
+    "homepage/en.html": "ca12ffba6d3bd17607e9b0d2f74424669f9152d5f05b14a9b54d79abf433986f",
+    "homepage/fo.html": "b22ee09b770b07c377fd856412af461dd0690dca447c2cac64f55d2ba8488d2c",
+    "homepage/da.html": "75b1e4110ad573e8a98d5a015cdd79105db2ee98c8bf379ddfef3196dd8b9d88",
+    "index.html": "d1307f928b3f7da79bf56929bba25a6eb14f4736cddb42ce1a2eed50a815500d",
+    "fo/index.html": "a8070f79832f38c4318643891e5fb3b2a1d834d43f7ef9f225aae1b9e226ed31",
+    "da/index.html": "1c61d418251d13ca521f97e9abe50913bb5eaaa39eff84d7abd58f83d5470d39",
+    "sitemap.xml": "94cc9a8f65682f1e79870588f2a6c88be9d415a59410c1c521b2f096e6a03ea0"
+  },
+  "servedHashes": {
+    "/": "d1307f928b3f7da79bf56929bba25a6eb14f4736cddb42ce1a2eed50a815500d",
+    "/fo/": "a8070f79832f38c4318643891e5fb3b2a1d834d43f7ef9f225aae1b9e226ed31",
+    "/da/": "1c61d418251d13ca521f97e9abe50913bb5eaaa39eff84d7abd58f83d5470d39"
+  },
+  "errors": [],
+  "requests": [
+    {
+      "url": "https://usable.dev/login?utm_source=qa&utm_medium=test&utm_campaign=brand&variant=a",
+      "method": "GET",
+      "blocked": true
+    }
+  ],
+  "screenshots": [
+    {
+      "kind": "hero",
+      "lang": "en",
+      "width": 390,
+      "path": "en-390-hero.png",
+      "sha256": "adc514b176306893a1df6ddb28e4f7283be2a5f9eb91360840570e264de2e490",
+      "visuallyInspected": true
+    },
+    {
+      "kind": "hero",
+      "lang": "en",
+      "width": 1440,
+      "path": "en-1440-hero.png",
+      "sha256": "92ba9c7a7bc0b20c694550a34b7bb67ada293e1aadf262601f08da1a5f13fe73",
+      "visuallyInspected": true
+    },
+    {
+      "kind": "hero",
+      "lang": "fo",
+      "width": 390,
+      "path": "fo-390-hero.png",
+      "sha256": "a3a75c8a6bd99172f9e0a9b68e8c0836c42609243ba460bb570f63fcf13177b7",
+      "visuallyInspected": true
+    },
+    {
+      "kind": "hero",
+      "lang": "fo",
+      "width": 1440,
+      "path": "fo-1440-hero.png",
+      "sha256": "c3c24989fd5f1042f9776f3029f5063e79506aee61818551646b38399e61edf7",
+      "visuallyInspected": true
+    },
+    {
+      "kind": "hero",
+      "lang": "da",
+      "width": 390,
+      "path": "da-390-hero.png",
+      "sha256": "f454ca7c5c25c584374db3228d59df31360821d9292f4aacfc288bcefa9b8a6b",
+      "visuallyInspected": true
+    },
+    {
+      "kind": "hero",
+      "lang": "da",
+      "width": 1440,
+      "path": "da-1440-hero.png",
+      "sha256": "21a6695357c5498613dde1b87b433635e4599bbf514d9772314e43eed142f01b",
+      "visuallyInspected": true
+    }
+  ],
+  "visualSamplesInspected": 38,
+  "originalReportSha256": "bfdb590fa84582fe5421d41ae9e034ac95f7024711bd68194d4ebb4f2c1015e6",
+  "resolution": "Single finding closed by final-image-closure.json; original verdict retained."
+}

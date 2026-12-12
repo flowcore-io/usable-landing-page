@@ -10,6 +10,8 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { buildHomepages } = require('./build/homepage');
+const { buildPublicOutput } = require('./build/public-output');
 
 const STYLES_DIR = path.join(__dirname, 'styles');
 const OUTPUT_FILE = path.join(STYLES_DIR, 'main.min.css');
@@ -27,6 +29,10 @@ const HTML_EXCLUDED_DIRECTORIES = new Set([
   'node_modules',
   'opendesign',
   'tests',
+  'homepage',
+  'build',
+  'dist',
+  'tmp',
 ]);
 
 // Simple CSS minifier — strips comments, collapses whitespace, removes unnecessary
@@ -148,6 +154,7 @@ function build() {
 
   const minified = minifyCSS(combined);
   fs.writeFileSync(OUTPUT_FILE, minified, 'utf8');
+  const homepageBuild = buildHomepages(minifyCSS);
   const cacheVersion = versionStylesheetLinks(minified);
   const i18nSource = fs.readFileSync(I18N_FILE);
   const i18nCacheVersion = versionScriptLinks(i18nSource, I18N_PATH);
@@ -155,6 +162,8 @@ function build() {
   const mainCacheVersion = versionScriptLinks(mainSource, MAIN_PATH);
   const webAnalyticsSource = fs.readFileSync(WEB_ANALYTICS_FILE);
   const webAnalyticsCacheVersion = versionScriptLinks(webAnalyticsSource, WEB_ANALYTICS_PATH);
+  const campaignCacheVersion = versionScriptLinks(fs.readFileSync(path.join(__dirname, 'scripts/campaign-attribution.js')), '/scripts/campaign-attribution.js');
+  buildPublicOutput();
 
   const minifiedSize = Buffer.byteLength(minified, 'utf8');
   const savings = originalSize - minifiedSize;
@@ -172,6 +181,10 @@ function build() {
   console.log(`  Versioned main HTML files: ${mainCacheVersion.updatedFiles}`);
   console.log(`  web analytics cache version: ${webAnalyticsCacheVersion.version}`);
   console.log(`  Versioned web analytics HTML files: ${webAnalyticsCacheVersion.updatedFiles}\n`);
+  console.log(`  Homepage outputs changed: ${homepageBuild.changed} (${homepageBuild.locales.join(', ')})`);
+  console.log(`  Campaign cache version: ${campaignCacheVersion.version}`);
+  console.log(`  Versioned campaign HTML files: ${campaignCacheVersion.updatedFiles}`);
+  console.log('  Public deployment tree: dist/');
   console.log('Build complete.');
 }
 

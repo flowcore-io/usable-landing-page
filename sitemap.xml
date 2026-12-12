@@ -3,11 +3,32 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://www.usable.dev/</loc>
-        <lastmod>2026-05-05</lastmod>
+        <lastmod>2026-12-12</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.usable.dev/"/>
         <xhtml:link rel="alternate" hreflang="fo" href="https://www.usable.dev/fo/"/>
+        <xhtml:link rel="alternate" hreflang="da" href="https://www.usable.dev/da/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.usable.dev/"/>
+    </url>
+    <url>
+        <loc>https://www.usable.dev/fo/</loc>
+        <lastmod>2026-12-12</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.usable.dev/"/>
+        <xhtml:link rel="alternate" hreflang="fo" href="https://www.usable.dev/fo/"/>
+        <xhtml:link rel="alternate" hreflang="da" href="https://www.usable.dev/da/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.usable.dev/"/>
+    </url>
+    <url>
+        <loc>https://www.usable.dev/da/</loc>
+        <lastmod>2026-12-12</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.usable.dev/"/>
+        <xhtml:link rel="alternate" hreflang="fo" href="https://www.usable.dev/fo/"/>
+        <xhtml:link rel="alternate" hreflang="da" href="https://www.usable.dev/da/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://www.usable.dev/"/>
     </url>
     <url>

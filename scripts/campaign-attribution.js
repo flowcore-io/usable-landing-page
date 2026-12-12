@@ -33,7 +33,8 @@
 
       link.dataset.campaignAttributionBound = 'true';
       link.addEventListener('click', () => {
-        document.dispatchEvent(new CustomEvent('usable:signup-start', {
+        const eventName = destination.pathname === '/signup' ? 'usable:signup-start' : 'usable:account-start';
+        document.dispatchEvent(new CustomEvent(eventName, {
           detail: {
             destination: link.href,
             campaign: campaignDetail()

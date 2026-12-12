@@ -15,6 +15,10 @@ EXCLUDED_DIRECTORIES = {
     "components",
     "node_modules",
     "opendesign",
+    "homepage",
+    "build",
+    "dist",
+    "tmp",
     "tests",
 }
 
@@ -23,18 +27,19 @@ def public_html_files():
     return sorted(
         path
         for path in ROOT.rglob("*.html")
-        if not any(part in EXCLUDED_DIRECTORIES or part.startswith(".") for part in path.parts)
+        if not any(part in EXCLUDED_DIRECTORIES or part.startswith(".") for part in path.relative_to(ROOT).parts)
     )
 
 
-def run_loader(hostname):
+def run_loader(hostname, redirecting=False):
     program = r"""
 const fs = require('fs');
 const vm = require('vm');
-const [sourcePath, hostname] = process.argv.slice(1);
+const [sourcePath, hostname, redirecting] = process.argv.slice(1);
 const appended = [];
 global.window = { location: { hostname } };
 global.document = {
+  documentElement: { dataset: { localeRedirecting: redirecting } },
   createElement(tagName) {
     return { tagName, dataset: {} };
   },
@@ -48,7 +53,7 @@ vm.runInThisContext(fs.readFileSync(sourcePath, 'utf8'));
 process.stdout.write(JSON.stringify(appended));
 """
     result = subprocess.run(
-        ["node", "-e", program, str(LOADER), hostname],
+        ["node", "-e", program, str(LOADER), hostname, str(redirecting).lower()],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -91,6 +96,9 @@ class WebAnalyticsTests(unittest.TestCase):
                 }
             ],
         )
+
+    def test_locale_preference_redirect_does_not_record_a_duplicate_root_pageview(self):
+        self.assertEqual(run_loader("www.usable.dev", redirecting=True), [])
 
     def test_loader_ignores_apex_preview_and_lookalike_hosts(self):
         for hostname in (

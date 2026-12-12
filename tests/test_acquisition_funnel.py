@@ -82,17 +82,17 @@ class AcquisitionFunnelLinksTest(unittest.TestCase):
             "The serving/default server must come before the apex redirect so Fly health checks do not get 308s",
         )
 
-    def test_signup_ctas_are_marked_for_campaign_attribution_continuity(self):
-        for relative_path in ("index.html", "pricing.html", "usable.html", "use-cases.html"):
+    def test_account_entries_preserve_campaign_attribution(self):
+        script = ROOT / "scripts/campaign-attribution.js"
+        version = hashlib.sha256(script.read_bytes()).hexdigest()[:12]
+        for relative_path in ("index.html", "fo/index.html", "da/index.html", "pricing.html", "usable.html", "use-cases.html"):
             html = (ROOT / relative_path).read_text(encoding="utf-8")
-            self.assertIn('src="/scripts/campaign-attribution.js"', html, relative_path)
-        signup_ctas = [
-            anchor for anchor in anchors_in(ROOT / "index.html")
-            if anchor["attrs"].get("href", "").startswith("https://usable.dev/signup")
-        ]
-        self.assertGreaterEqual(len(signup_ctas), 4)
-        for anchor in signup_ctas:
-            self.assertEqual(anchor["attrs"].get("data-preserve-campaign"), "true", anchor)
+            self.assertIn(f'src="/scripts/campaign-attribution.js?v={version}"', html, relative_path)
+        for relative in ("index.html", "fo/index.html", "da/index.html"):
+            entries = [a for a in anchors_in(ROOT / relative) if a["attrs"].get("href", "").startswith(("https://usable.dev/login", "https://chat.usable.dev/api/auth/signin", "https://web-analytics.usable.dev/auth/signin"))]
+            self.assertGreaterEqual(len(entries), 5)
+            self.assertTrue(all(a["attrs"].get("data-preserve-campaign") == "true" for a in entries))
+            self.assertFalse(any("/signup" in a["attrs"].get("href", "") for a in entries))
 
     def test_campaign_attribution_script_is_first_party_allowlisted_and_query_only(self):
         script = (ROOT / "scripts/campaign-attribution.js").read_text(encoding="utf-8")
@@ -132,6 +132,10 @@ class AcquisitionFunnelLinksTest(unittest.TestCase):
             "components",
             "node_modules",
             "opendesign",
+            "homepage",
+            "build",
+            "dist",
+            "tmp",
             "tests",
         }
         html_paths = sorted(
@@ -140,6 +144,11 @@ class AcquisitionFunnelLinksTest(unittest.TestCase):
             if not excluded_directories.intersection(path.relative_to(ROOT).parts)
         )
         for path in html_paths:
+            if path.relative_to(ROOT).as_posix() in ("index.html", "fo/index.html", "da/index.html"):
+                home_css = ROOT / "styles/home/home.min.css"
+                expected = "/styles/home/home.min.css?v=" + hashlib.sha256(home_css.read_bytes()).hexdigest()[:12]
+                self.assertIn(f'href="{expected}"', path.read_text(encoding="utf-8"))
+                continue
             html = path.read_text(encoding="utf-8")
             hrefs = stylesheet_href.findall(html)
             if hrefs != [expected_href]:

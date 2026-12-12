@@ -1,12 +1,12 @@
 {
-    "name": "Usable — Your Own Knowledge Base",
+    "name": "Usable — Never start from scratch twice",
     "short_name": "Usable",
     "description": "Your organisation's procedures, decisions, files, and institutional memory under your control — so AI tools work from your knowledge.",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
-    "background_color": "#1a1a1a",
-    "theme_color": "#347cbf",
+    "background_color": "#fbfaf7",
+    "theme_color": "#06182b",
     "orientation": "any",
     "lang": "en",
     "icons": [
