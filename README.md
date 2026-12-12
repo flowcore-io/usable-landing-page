@@ -37,6 +37,8 @@ docker run --rm -p 127.0.0.1:8080:8080 usable-landing-page:verify
 
 Use the container to verify `/healthz`, all three home routes, native downloads, legacy Faroese pages, canonical-host redirects and protected-path 404s. `scripts/dev_server.py` remains a legacy convenience; nginx is the routing authority.
 
+Run `python3 tests/check_production_http.py http://127.0.0.1:8080` against it. The [December release evidence](docs/evidence/homepage-2026-12/README.md) records the clean-source checks, independent review, resolved finding and six phone/desktop visual proofs.
+
 ## Public routes and language
 
 | Entry | Canonical destination |

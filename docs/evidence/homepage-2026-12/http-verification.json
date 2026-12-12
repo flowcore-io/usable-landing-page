@@ -1,0 +1,194 @@
+{
+  "checkedAt": "2026-12-12T10:36:45.123858+00:00",
+  "result": "pass",
+  "base": "http://127.0.0.1:58236",
+  "checks": [
+    {
+      "path": "/healthz",
+      "status": 200,
+      "type": "application/octet-stream"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "path": "/fo/",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "path": "/da/",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "path": "/fo/privacy",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "path": "/fo/subscription-terms",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "path": "/blog/connect-an-ai-agent-to-usable-with-auth-md",
+      "status": 200,
+      "type": "text/html"
+    },
+    {
+      "path": "/assets/home/fonts/Outfit-VariableFont_wght.ttf",
+      "status": 200,
+      "type": "application/octet-stream"
+    },
+    {
+      "path": "/assets/home/usable-media-kit-v1.1.zip",
+      "status": 200,
+      "type": "application/zip"
+    },
+    {
+      "path": "/.well-known/microsoft-identity-association.json",
+      "status": 200,
+      "type": "application/json"
+    },
+    {
+      "path": "/docs/evidence/auth-md/auth-md-guide-mobile.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "path": "/.env.local",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/.git/config",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/AGENTS.md",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/opendesign/index.html",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/homepage/en.html",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/build/homepage.js",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/dist/index.html",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/package.json",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/tmp/private-test",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/scripts/dev_server.py",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/scripts/validate-clearhaus-compliance.js",
+      "status": 404,
+      "private": true
+    },
+    {
+      "path": "/?utm_source=launch",
+      "host": "usable.dev",
+      "status": 308,
+      "location": "https://www.usable.dev/?utm_source=launch"
+    },
+    {
+      "path": "/?utm_source=launch",
+      "host": "www.usable.fo",
+      "status": 308,
+      "location": "https://www.usable.dev/fo/?utm_source=launch"
+    },
+    {
+      "path": "/fo/privacy?test=1",
+      "host": "www.usable.fo",
+      "status": 308,
+      "location": "https://www.usable.dev/fo/privacy?test=1"
+    },
+    {
+      "path": "/brand-kit?test=1",
+      "host": "www.usable.dev",
+      "status": 301,
+      "location": "/?test=1#brand-guide"
+    },
+    {
+      "path": "/fo/media-kit?test=1",
+      "host": "www.usable.dev",
+      "status": 301,
+      "location": "/fo/?test=1#brand-guide"
+    },
+    {
+      "path": "/da/brand-kit",
+      "host": "www.usable.dev",
+      "status": 301,
+      "location": "/da/#brand-guide"
+    },
+    {
+      "path": "/fo?utm_source=launch",
+      "host": "www.usable.dev",
+      "status": 302,
+      "location": "/fo/?utm_source=launch"
+    },
+    {
+      "path": "/da?utm_source=launch",
+      "host": "www.usable.dev",
+      "status": 302,
+      "location": "/da/?utm_source=launch"
+    },
+    {
+      "path": "/index.html?x=1",
+      "host": "www.usable.dev",
+      "status": 308,
+      "location": "/?x=1"
+    },
+    {
+      "path": "/fo/index.html?x=1",
+      "host": "www.usable.dev",
+      "status": 308,
+      "location": "/fo/?x=1"
+    },
+    {
+      "path": "/da/index.html?x=1",
+      "host": "www.usable.dev",
+      "status": 308,
+      "location": "/da/?x=1"
+    }
+  ],
+  "publicKitExact": true
+}

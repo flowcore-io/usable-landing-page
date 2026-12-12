@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "0beec6c4908d9a6fe3ca272e7394ec2adbd2a58d",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "build.js"
+      ],
+      "exitCode": 0,
+      "stdout": "Building Usable Landing Page CSS bundle...\n\nBundled 41 CSS files into styles/main.min.css\n  Original: 245.54 KB\n  Minified: 166.09 KB\n  Savings:  79.46 KB (32.4%)\n\n  Cache version: aea13a5edc24\n  Versioned HTML files: 0\n  i18n cache version: b586d9c4b65d\n  Versioned i18n HTML files: 0\n  main cache version: f0eebc22ea08\n  Versioned main HTML files: 0\n  web analytics cache version: bfabedbec401\n  Versioned web analytics HTML files: 0\n\n  Homepage outputs changed: 0 (en, fo, da)\n  Campaign cache version: f890b6634a73\n  Versioned campaign HTML files: 0\n  Public deployment tree: dist/\nBuild complete.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "build.js"
+      ],
+      "exitCode": 0,
+      "stdout": "Building Usable Landing Page CSS bundle...\n\nBundled 41 CSS files into styles/main.min.css\n  Original: 245.54 KB\n  Minified: 166.09 KB\n  Savings:  79.46 KB (32.4%)\n\n  Cache version: aea13a5edc24\n  Versioned HTML files: 0\n  i18n cache version: b586d9c4b65d\n  Versioned i18n HTML files: 0\n  main cache version: f0eebc22ea08\n  Versioned main HTML files: 0\n  web analytics cache version: bfabedbec401\n  Versioned web analytics HTML files: 0\n\n  Homepage outputs changed: 0 (en, fo, da)\n  Campaign cache version: f890b6634a73\n  Versioned campaign HTML files: 0\n  Public deployment tree: dist/\nBuild complete.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 0.954s\n\nOK\n"
+    }
+  ]
+}
