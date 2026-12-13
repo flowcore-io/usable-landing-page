@@ -126,13 +126,14 @@ html[lang="fo"] .hero__title { font-size: clamp(3.5rem, 6.5vw, 5.8rem); }
 .team__portrait { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border: 1px solid var(--rule-on-paper); }
 .team__person figcaption { margin-top: 0.65rem; font-size: 1rem; font-weight: 500; }
 
-/* Faroese newsletter invitation; the review form never creates subscriptions. */
+/* Faroese newsletter signup. */
 .newsletter { background: var(--blue-wash); padding-block: 4.5rem; }
 .newsletter__layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; }
 .newsletter__heading { margin-top: 1.25rem; font-size: var(--h2); line-height: 1.08; letter-spacing: -0.04em; }
 .newsletter__description { color: var(--text-on-paper); margin-top: 1.5rem; max-width: 28rem; font-size: 1.0625rem; }
 .newsletter__rhythm { margin-top: 1.25rem; font-size: 0.875rem; font-weight: 500; }
-.newsletter__preview { color: var(--text-on-paper); font-size: 0.875rem; margin-bottom: 1rem; }
+.newsletter__status:empty { display: none; }
+.newsletter__fields:disabled .button { opacity: .7; cursor: wait; }
 .newsletter__fields { border: 0; padding: 0; margin: 0; min-width: 0; }
 .newsletter__email { display: grid; gap: 0.5rem; font-size: 0.9375rem; font-weight: 500; }
 .newsletter__email input { width: 100%; min-height: 52px; padding: 0.8rem 1rem; border: 1px solid var(--text-secondary); border-radius: var(--radius-control); background: var(--usable-paper); color: var(--text-primary); font: inherit; }
@@ -426,5 +427,5 @@ html[lang="fo"] .hero__title { font-size: clamp(3.5rem, 6.5vw, 5.8rem); }
 .footer__resources { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 2rem; border-top: 1px solid var(--rule-on-ink); padding-top: 1.5rem; }
 .footer__resources a { min-height: 44px; display: inline-flex; align-items: center; font-size: 0.875rem; color: var(--text-on-ink); }
 .footer__resources a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.newsletter__signup { padding-top: 0.25rem; }
+.newsletter__signup { min-width: 0; padding-top: 0.25rem; }
 .footer__legal a, .footer__resources a, .footer__languages a { min-width: 44px; }

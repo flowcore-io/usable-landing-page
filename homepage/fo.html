@@ -286,10 +286,20 @@
           <p class="newsletter__description">Føroysk vitlíkistíðindi, góð ráð og ítøkilig dømi, sum tú kanst royna í gerandisdegnum.</p>
           <p class="newsletter__rhythm">Eina ferð um vikuna · Ókeypis · Á føroyskum</p>
         </div>
-        <div class="newsletter__signup">
-          <a class="button button--ink" href="https://vilt.fo/#tidindabraev" target="_blank" rel="noopener noreferrer" data-newsletter-signup>Tekna teg til tíðindabrævið<span aria-hidden="true">↗</span></a>
-          <p class="newsletter__confirmation">Tilmeldingin fer fram á vilt.fo og verður váttað við telduposti.</p>
-        </div>
+        <form class="newsletter__signup" id="newsletter-form" action="https://usable.fo/api/newsletter" method="post" aria-labelledby="newsletter-title">
+          <fieldset class="newsletter__fields" disabled>
+            <label class="newsletter__email" for="newsletter-email">Teldupostadressa
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="navn@fyritoka.fo" required>
+            </label>
+            <label hidden>Heimasíða<input name="website" type="text" autocomplete="off" tabindex="-1" maxlength="200"></label>
+            <label class="newsletter__consent"><input name="consent" type="checkbox" required aria-describedby="newsletter-privacy"><span>Ja takk, eg vil hava vikulig vitlíkistíðindi og góð ráð frá Usable. Eg kann melda meg frá í hvørjum brævi.</span></label>
+            <button type="submit" class="button button--ink">Tekna meg til<span aria-hidden="true">↗</span></button>
+          </fieldset>
+          <p id="newsletter-status" class="newsletter__status" role="status" aria-live="polite" tabindex="-1"></p>
+          <noscript>Tú mást loyva JavaScript fyri at tekna teg til.</noscript>
+          <p class="newsletter__confirmation">Tú fært ein teldupost við leinki til at vátta tilmeldingina.</p>
+          <p id="newsletter-privacy" class="newsletter__privacy">Usable Sp/f viðger teldupostadressuna. <a href="/fo/privacy">Les um dátuvernd</a></p>
+        </form>
       </div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-title">
