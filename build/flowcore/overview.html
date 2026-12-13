@@ -1,0 +1,84 @@
+<main id="main-content">
+  <section class="hero" aria-labelledby="headline">
+    <div class="container fc-grid">
+      <div>
+        <p class="fc-product"><img src="/assets/home/media-kit/icons/flowcore-colour.svg" width="46" height="46" alt="">Usable Flowcore</p>
+        <h1 class="hero__title" id="headline">Record once.<span class="hero__title-accent">Replay later.</span></h1>
+        <p class="hero__description">Store each change in your application as an event. Replay those events to see what happened, rebuild a database or test new code against real history.</p>
+        <div class="hero__actions">
+          <a class="button button--amber" href="https://flowcore.io/">Open Flowcore <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#getting-started">Try the tutorial <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="replay" aria-labelledby="booking">
+        <figcaption id="booking">Booking #1042 <span>Event history</span></figcaption>
+        <ol>
+          <li><button type="button" data-change="2" aria-pressed="false"><time>09:14</time>Booking created <b>+2</b></button></li>
+          <li><button type="button" data-change="1" aria-pressed="false"><time>09:21</time>Seat added <b>+1</b></button></li>
+          <li><button type="button" data-change="-2" aria-pressed="true"><time>09:38</time>Seats cancelled <b>−2</b></button></li>
+        </ol>
+        <output aria-live="polite">At 09:38 · 1 seat reserved</output>
+        <p>Choose an event to see the booking at that time.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="container fc-section fc-grid" id="capabilities">
+    <div id="why-flowcore">
+      <p class="eyebrow eyebrow--blue" id="features">How it works</p>
+      <h2>What changed between the booking and the bill?</h2>
+    </div>
+    <div id="use-cases">
+      <p>The customer has one seat, but the invoice shows three. Replay the booking up to the moment the invoice was issued. You can see whether the cancellation arrived before or after billing.</p>
+      <p id="solutions">To fix the report, write a transformer that counts cancellations. Run it over past events into a separate table, check the totals, then keep it up to date with new events.</p>
+      <details class="fc-examples">
+        <summary>More ways to use the same events</summary>
+        <ul>
+          <li id="analytics-desc">Count seats sold per hour for a live dashboard.</li>
+          <li id="microservices-desc">Let billing and ticketing process the same booking independently.</li>
+          <li id="sync-desc">Rebuild a search index after a change to its schema.</li>
+          <li id="ai-training-desc">Compare demand forecasts against past bookings.</li>
+        </ul>
+      </details>
+      <a class="fc-link" href="https://docs.flowcore.io/">Read the documentation ↗</a>
+    </div>
+  </section>
+  <section id="getting-started" class="fc-band">
+    <div class="container fc-section fc-grid">
+      <div><p class="eyebrow eyebrow--blue">Getting started</p><h2>Replay your first event</h2></div>
+      <div>
+        <p>Create a data core to hold your events. Send a change, then read it back with the Flowcore command line tool.</p>
+        <a class="button button--ink" href="https://docs.flowcore.io/guides/5-minute-tutorial/5-min-tutorial/">Follow the five-minute tutorial ↗</a>
+      </div>
+    </div>
+  </section>
+  <section id="pricing" class="container fc-section">
+    <p class="eyebrow eyebrow--blue">Pricing</p>
+    <h2>Managed or self-hosted</h2>
+    <dl class="plans">
+      <div><dt>Standard</dt><dd>100 GB storage · 1,000 events per second</dd><dd>$400/month</dd></div>
+      <div><dt>Medium</dt><dd>1 TB storage · 10,000 events per second · 50 transformer units</dd><dd>$1,000/month</dd></div>
+      <div><dt>Large</dt><dd>2 TB storage · 20,000 events per second · 100 transformer units</dd><dd>$2,000/month</dd></div>
+      <div><dt>Cluster</dt><dd>Self-hosted · 20 vCPUs included · $100 per extra vCPU per month</dd><dd>$2,000/month</dd></div>
+    </dl>
+    <p>Prices in USD, excluding sales tax. Throughput depends on your infrastructure.</p>
+    <a class="fc-link" href="https://aws.amazon.com/marketplace/seller-profile?id=seller-ry27bw735byia">See usage-based options on AWS Marketplace ↗</a>
+  </section>
+  <section id="faq" class="container fc-section fc-grid">
+    <h2>Common questions</h2>
+    <div>
+      <details><summary>Can I keep my current database?</summary><p>Yes. A transformer reads events and writes the results to your database. You can also use a separate transformer to build a search index or update a data warehouse.</p></details>
+      <details><summary>Will a replay resend customer emails?</summary><p>It can if you connect the replay to a live email sender. Test with an isolated destination and disable external actions such as notifications and payments.</p></details>
+      <details><summary>How far back can I replay?</summary><p>You can replay the events you retain. Choose a retention policy that fits your reporting needs and your obligations to customers.</p></details>
+      <details><summary>Can we run Flowcore ourselves?</summary><p>Yes. The Cluster licence lets you run Flowcore on your own Kubernetes infrastructure. The other three plans are managed.</p></details>
+    </div>
+  </section>
+  <section class="fc-band" id="contact">
+    <div class="container fc-section fc-grid">
+      <h2>Talk to the Flowcore team</h2>
+      <div><p>Tell us what you want to build and how many events you expect. We can help you choose a plan.</p>
+        <a class="fc-link" href="https://forms.usable.dev/f/6b6a4012-7a91-4219-89d7-7dbb4d896be6/usable-contact-en">Contact the team ↗</a> · <a class="fc-link" href="tel:+298556600">+298 556 600</a><br>
+        <a class="fc-link" href="https://discord.gg/k97YWAw8XF">Join the developer community on Discord ↗</a>
+      </div>
+    </div>
+  </section>
+</main>

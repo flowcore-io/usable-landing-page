@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { buildHomepages } = require('./build/homepage');
+const { buildFlowcore } = require('./build/flowcore');
 const { buildPublicOutput } = require('./build/public-output');
 
 const STYLES_DIR = path.join(__dirname, 'styles');
@@ -163,7 +164,8 @@ function build() {
   const webAnalyticsSource = fs.readFileSync(WEB_ANALYTICS_FILE);
   const webAnalyticsCacheVersion = versionScriptLinks(webAnalyticsSource, WEB_ANALYTICS_PATH);
   const campaignCacheVersion = versionScriptLinks(fs.readFileSync(path.join(__dirname, 'scripts/campaign-attribution.js')), '/scripts/campaign-attribution.js');
-  buildPublicOutput();
+  const output = buildPublicOutput();
+  buildFlowcore(output);
 
   const minifiedSize = Buffer.byteLength(minified, 'utf8');
   const savings = originalSize - minifiedSize;

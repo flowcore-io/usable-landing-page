@@ -285,4 +285,8 @@
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>
+    <url><loc>https://www.usable.dev/flowcore</loc></url>
+    <url><loc>https://www.usable.dev/flowcore/terms-of-service</loc></url>
+    <url><loc>https://www.usable.dev/flowcore/privacy-policy</loc></url>
+    <url><loc>https://www.usable.dev/flowcore/fulfillment-policy</loc></url>
 </urlset>

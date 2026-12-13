@@ -8,6 +8,7 @@
 - Sitemap: https://www.usable.dev/sitemap.xml
 - Robots: https://www.usable.dev/robots.txt
 - Contact: https://www.usable.dev/contact
+- Usable Flowcore (event sourcing, replay and pricing): https://www.usable.dev/flowcore
 
 ## Answer-ready pages
 
