@@ -39,6 +39,24 @@ def check(base):
         assert headers.get("Cache-Control") == "no-cache", path
     assert get("/en/?utm_source=vilt")[2] == get("/")[2]
     checks.append({"path": "/en/", "status": 200, "language": "en"})
+    policies = ["terms-of-service", "privacy-policy", "fulfillment-policy"]
+    for path in ["/flowcore", *["/flowcore/" + name for name in policies]]:
+        status, _, body = get(path)
+        assert status == 200 and f'href="https://www.usable.dev{path}"'.encode() in body, path
+        checks.append({"path": path, "status": status})
+    for host in ["flowcore.com", "www.flowcore.com"]:
+        for old, new in [("/", ""), ("/index.html", ""), *[("/" + name + ".html", "/" + name) for name in policies]]:
+            query = "?utm_source=old%20site&v=1"
+            status, headers, _ = get(old + query, host)
+            assert status == 302 and headers["Location"] == "https://www.usable.dev/flowcore" + new + query, (host, old)
+            checks.append({"host": host, "path": old, "status": status})
+        for path, mime in [("/sw.js", "javascript"), ("/public/images/flowcore-og-image.webp", "image/webp")]:
+            status, headers, body = get(path, host)
+            assert status == 200 and mime in headers["Content-Type"], (host, path)
+            if path == "/sw.js":
+                assert b"registration.unregister()" in body
+            checks.append({"host": host, "path": path, "status": status})
+        assert get("/unrelated", host)[0] == 404
     private = ["/.env.local", "/.git/config", "/AGENTS.md", "/opendesign/index.html", "/homepage/en.html", "/build/homepage.js", "/dist/index.html", "/package.json", "/tmp/private-test", "/scripts/dev_server.py", "/scripts/validate-clearhaus-compliance.js"]
     for path in private:
         status, _, _ = get(path)

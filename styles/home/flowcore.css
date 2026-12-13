@@ -1,0 +1,63 @@
+.fc-bar, .fc-bar nav { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; }
+.fc-bar { justify-content: space-between; padding-block: 1.5rem; border-bottom: 1px solid var(--rule-on-ink); font-size: 1rem; }
+.fc-bar a { display: inline-flex; align-items: center; min-height: 44px; }
+.fc-bar a:hover { color: var(--usable-amber); }
+.footer { padding-block: 1rem; }
+.footer .fc-bar { border: 0; }
+.fc-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.hero .fc-grid { align-items: center; }
+.fc-product { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.75rem; font-size: 1.4rem; }
+.hero__title { font-size: clamp(2.75rem, 6.15vw, 5.9rem); }
+.replay { margin: 0; background: var(--usable-ink-secondary); border: 1px solid #36506c; border-radius: .75rem; padding: clamp(1rem, 3vw, 2.5rem); }
+.replay figcaption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; font-size: 1.25rem; }
+.replay figcaption span, .replay p { color: var(--text-soft); font-size: .94rem; }
+.replay ol { list-style: none; margin: 1.5rem 0; padding: 0; }
+.replay li { position: relative; }
+.replay li:not(:last-child)::before { content: ""; position: absolute; left: .75rem; top: 50%; height: 100%; width: 2px; background: #568bbd; }
+.replay button { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; width: 100%; padding: .95rem .75rem; gap: 1rem; border: 0; border-radius: .3rem; text-align: left; background: none; color: var(--text-on-ink); font-variant-numeric: tabular-nums; }
+.replay button::before { content: ""; position: relative; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: #81b7e9; }
+.replay button:hover { background: #153656; }
+.replay button[aria-pressed="true"] { color: var(--usable-amber); background: #163857; }
+.replay button[aria-pressed="true"]::before { background: currentColor; box-shadow: 0 0 0 5px #fcaf2a30; }
+.replay time, .replay b { font: 500 .94rem ui-monospace, monospace; }
+.replay output { display: block; border-top: 1px solid #36506c; padding: 1.25rem 0 .25rem; font-size: clamp(1.3rem, 2.1vw, 1.8rem); }
+.fc-band { background: var(--blue-wash); }
+.fc-section, .policy-section { padding-block: clamp(3rem, 6vw, 6rem); }
+.fc-section h2, .policy-title { font-size: clamp(2.1rem, 3.6vw, 3.4rem); letter-spacing: -.035em; line-height: 1.09; }
+.fc-section h2 { max-width: 19ch; }
+.fc-section p { max-width: 60ch; color: var(--text-on-paper); }
+.fc-section .eyebrow { color: var(--focus-on-paper); margin-bottom: 1rem; }
+.fc-section p + p, .fc-section .button { margin-top: 1.25rem; }
+.fc-link, .policy-content a { color: var(--focus-on-paper); text-decoration: underline; text-underline-offset: .22em; }
+.fc-link { display: inline-block; margin-top: 1rem; font-weight: 500; }
+.fc-link:hover, .policy-content a:hover { color: var(--usable-ink); }
+.plans { margin: 2.5rem 0 1.5rem; }
+.plans div { display: grid; grid-template-columns: 1fr 4fr auto; gap: 1.5rem; padding-block: 1.25rem; align-items: baseline; border-top: 1px solid var(--rule-on-paper); }
+.plans div:last-child, details:last-child { border-bottom: 1px solid var(--rule-on-paper); }
+.plans dt, .plans dd:last-child, summary { font-weight: 500; font-size: 1.2rem; }
+.plans dd { margin: 0; }
+.plans dd:first-of-type { color: var(--text-on-paper); }
+#faq, details { border-top: 1px solid var(--rule-on-paper); }
+.fc-examples { margin-top: 1.25rem; }
+summary { cursor: pointer; padding-block: 1.2rem; }
+details p { padding-bottom: 1.5rem; }
+.policy-container { max-width: 44rem; margin: auto; }
+.policy-updated { color: var(--text-on-paper); margin: 1rem 0 2rem; }
+.policy-content h2 { line-height: 1.2; margin: 2rem 0 .75rem; }
+.policy-content li + li { margin-top: .5rem; }
+@media (max-width: 900px) {
+  .fc-grid { grid-template-columns: minmax(0, 1fr); }
+  .fc-section h2 { max-width: 25ch; }
+  .hero__title { font-size: clamp(2.65rem, 11vw, 4.9rem); }
+  .plans div { grid-template-columns: 1fr auto; gap: .5rem; }
+  .plans dd:first-of-type { grid-row: 2; grid-column: 1 / -1; }
+  .footer .fc-bar, .footer nav { flex-direction: column; align-items: flex-start; gap: .25rem; }
+}
+@media (max-width: 610px) {
+  .fc-bar { gap: .5rem; padding-block: .75rem; }
+  .fc-bar nav { width: 100%; gap: .5rem; justify-content: space-between; font-size: .92rem; }
+  .replay button { padding-right: .25rem; gap: .5rem; font-size: .95rem; }
+  .replay time, .replay b { font-size: .81rem; }
+  .replay figcaption span { display: none; }
+  .hero { padding-block: 2.75rem; }
+}
