@@ -55,7 +55,7 @@ Existing `/fo/<legacy-page>` rewrites and legacy runtime translations remain int
 
 Use the approved full product names and neutral account actions: Open Usable Memory and Open Usable Chat. Signup/login start at the same product entry; no free-tier promise or proposed paid tariff is published on the new homepage. Distinct demo/organiser versus existing-user journeys remain where appropriate. Campaign continuity forwards only the established query allowlist, not arbitrary query data; account-entry events are distinct from legacy signup events.
 
-The Faroese newsletter uses a real link to `https://vilt.fo/#tidindabraev`. It does not collect or submit an address on this static site. The existing signup service, explicit consent, confirmation and unsubscribe remain authoritative. Do not proxy with a forged Origin, publish the old prototype form, or retire VILT before its service/signed links are migrated. No subscriber data, email or billing change is required for this homepage release.
+Only the Faroese page loads scripts/newsletter.js. The Usable form posts JSON without credentials to https://usable.fo/api/newsletter/session and /api/newsletter. The existing cms-vilt service verifies the real www.usable.dev origin, issues confirmations and handles signed unsubscribe links. Only a durable accepted receipt means pending, never subscribed. Keep the unchecked consent wording in sync with newsletter/src/content.ts. Keep the old signed vilt.fo routes available. Verify CORS and a session before deploying this page. Never submit a real address as a deployment probe.
 
 The contact-form change replaces email actions with hosted Usable Forms links.
 Its [provisioning specification](homepage/CONTACT-FORM-SETUP.md) documents the

@@ -30,10 +30,11 @@
   <meta name="twitter:image" content="https://www.usable.dev/assets/images/Brand/Usable_og_image_dark.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.usable.dev/#organisation","name":"Usable","url":"https://www.usable.dev/","logo":"https://www.usable.dev/assets/home/media-kit/logos/usable-dark.png"},{"@type":"WebSite","@id":"https://www.usable.dev/#website","name":"Usable","url":"https://www.usable.dev/","publisher":{"@id":"https://www.usable.dev/#organisation"},"inLanguage":["en","fo","da"]},{"@type":"WebPage","@id":"https://www.usable.dev/fo/#webpage","url":"https://www.usable.dev/fo/","name":"Usable — Byrja ongantíð frá botni tvær ferðir","description":"Stýrt felags minni, samrøður við vitlíki og serkøn hjálp. Bygg víðari á tað, sum tín organisatión longu hevur lært.","inLanguage":"fo","isPartOf":{"@id":"https://www.usable.dev/#website"}}]}</script>
   <link rel="preload" href="/assets/home/fonts/Outfit-VariableFont_wght.ttf?v=bccf9dda25dd" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles/home/home.min.css?v=94054df972de">
+  <link rel="stylesheet" href="/styles/home/home.min.css?v=51ad7c27764d">
   <script defer src="/scripts/home.js?v=09df24cb684f"></script>
   <script defer src="/scripts/web-analytics.js?v=bfabedbec401"></script>
   <script defer src="/scripts/campaign-attribution.js?v=f890b6634a73"></script>
+  <script defer src="/scripts/newsletter.js?v=629049f90ae0"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Far til innihaldið</a>
@@ -306,10 +307,20 @@
           <p class="newsletter__description">Føroysk vitlíkistíðindi, góð ráð og ítøkilig dømi, sum tú kanst royna í gerandisdegnum.</p>
           <p class="newsletter__rhythm">Eina ferð um vikuna · Ókeypis · Á føroyskum</p>
         </div>
-        <div class="newsletter__signup">
-          <a class="button button--ink" href="https://vilt.fo/#tidindabraev" target="_blank" rel="noopener noreferrer" data-newsletter-signup>Tekna teg til tíðindabrævið<span aria-hidden="true">↗</span></a>
-          <p class="newsletter__confirmation">Tilmeldingin fer fram á vilt.fo og verður váttað við telduposti.</p>
-        </div>
+        <form class="newsletter__signup" id="newsletter-form" action="https://usable.fo/api/newsletter" method="post" aria-labelledby="newsletter-title">
+          <fieldset class="newsletter__fields" disabled>
+            <label class="newsletter__email" for="newsletter-email">Teldupostadressa
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="navn@fyritoka.fo" required>
+            </label>
+            <label hidden>Heimasíða<input name="website" type="text" autocomplete="off" tabindex="-1" maxlength="200"></label>
+            <label class="newsletter__consent"><input name="consent" type="checkbox" required aria-describedby="newsletter-privacy"><span>Ja takk, eg vil hava vikulig vitlíkistíðindi og góð ráð frá Usable. Eg kann melda meg frá í hvørjum brævi.</span></label>
+            <button type="submit" class="button button--ink">Tekna meg til<span aria-hidden="true">↗</span></button>
+          </fieldset>
+          <p id="newsletter-status" class="newsletter__status" role="status" aria-live="polite" tabindex="-1"></p>
+          <noscript>Tú mást loyva JavaScript fyri at tekna teg til.</noscript>
+          <p class="newsletter__confirmation">Tú fært ein teldupost við leinki til at vátta tilmeldingina.</p>
+          <p id="newsletter-privacy" class="newsletter__privacy">Usable Sp/f viðger teldupostadressuna. <a href="/fo/privacy">Les um dátuvernd</a></p>
+        </form>
       </div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-title">

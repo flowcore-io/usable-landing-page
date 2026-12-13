@@ -82,6 +82,9 @@ function renderHomepage(language) {
   <script defer src="${cacheURL('/scripts/web-analytics.js')}"></script>
   <script defer src="${cacheURL('/scripts/campaign-attribution.js')}"></script>`);
   html = html.replace(/(src|href)="(\/assets\/home\/[^"?#]+)(?:\?[^"#]*)?"/g, (_, attribute, url) => `${attribute}="${cacheURL(url)}"`);
+  if (language === 'fo') {
+    html = html.replace('</head>', `  <script defer src="${cacheURL('/scripts/newsletter.js')}"></script>\n</head>`);
+  }
   // Preserve only the existing allowlisted acquisition query keys on account entry.
   html = html.replace(/<a ([^>]*href="https:\/\/(?:usable\.dev\/login|chat\.usable\.dev\/api\/auth\/signin|web-analytics\.usable\.dev\/auth\/signin)[^>]*?)>/g, '<a $1 data-preserve-campaign="true">');
   const copy = LABELS[language];

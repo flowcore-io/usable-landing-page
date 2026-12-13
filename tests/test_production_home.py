@@ -83,15 +83,23 @@ class ProductionHomepageTests(unittest.TestCase):
             self.assertNotIn("Personal", html)
             self.assertNotIn("Start for free", html)
 
-    def test_faroese_newsletter_is_a_real_link_without_prototype_email_collection(self):
-        page = Page((ROOT / HOMES["fo"]).read_text())
-        actions = [a for a in page.anchors if "data-newsletter-signup" in a["attrs"]]
-        self.assertEqual(len(actions), 1)
-        self.assertEqual(actions[0]["attrs"]["href"], "https://vilt.fo/#tidindabraev")
-        self.assertIn("noopener", actions[0]["attrs"].get("rel", ""))
-        self.assertFalse(any(tag in ("form", "input") for tag, _ in page.tags))
+    def test_faroese_newsletter_uses_the_live_service_and_explicit_consent(self):
+        html = (ROOT / HOMES["fo"]).read_text()
+        page = Page(html)
+        form, = [a for t, a in page.tags if t == "form"]
+        self.assertEqual(form["action"], "https://usable.fo/api/newsletter")
+        self.assertEqual(form["method"], "post")
+        inputs = {a["name"]: a for t, a in page.tags if t == "input"}
+        self.assertEqual(inputs["email"]["type"], "email")
+        self.assertIn("required", inputs["email"])
+        self.assertIn("required", inputs["consent"])
+        self.assertNotIn("checked", inputs["consent"])
+        self.assertIn("newsletter-status", page.ids)
+        self.assertIn("/scripts/newsletter.js?v=", html)
+        self.assertNotIn("vilt.fo", html)
         for lang in ("en", "da"):
-            self.assertNotIn("data-newsletter-signup", (ROOT / HOMES[lang]).read_text())
+            self.assertNotIn("newsletter.js", (ROOT / HOMES[lang]).read_text())
+            self.assertNotIn("newsletter-form", (ROOT / HOMES[lang]).read_text())
 
     def test_local_assets_and_explicit_locale_links_work_without_javascript(self):
         for filename in HOMES.values():
