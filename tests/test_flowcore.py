@@ -26,6 +26,10 @@ class FlowcoreTests(unittest.TestCase):
             self.assertIn(f'<link rel="canonical" href="{url}">', page)
             self.assertIn(f'href="/{route}"', overview)
             self.assertEqual(page.count('<h1 '), 1)
+            if route != 'flowcore':
+                policy = page.split('<main', 1)[1].split('</main>', 1)[0]
+                self.assertIn('Usable Sp/f', policy, route)
+                self.assertNotIn('Flowcore Sp/f', policy, route)
             self.assertNotIn('{{', page)
             self.assertIn('/scripts/web-analytics.js?v=', page)
             for asset, digest in re.findall(r'(?:href|src)="/([^"]+)\?v=([a-f0-9]+)"', page):
