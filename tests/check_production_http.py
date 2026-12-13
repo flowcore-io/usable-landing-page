@@ -48,7 +48,7 @@ def check(base):
         for old, new in [("/", ""), ("/index.html", ""), *[("/" + name + ".html", "/" + name) for name in policies]]:
             query = "?utm_source=old%20site&v=1"
             status, headers, _ = get(old + query, host)
-            assert status == 302 and headers["Location"] == "https://www.usable.dev/flowcore" + new + query, (host, old)
+            assert status == 308 and headers["Location"] == "https://www.usable.dev/flowcore" + new + query, (host, old)
             checks.append({"host": host, "path": old, "status": status})
         for path, mime in [("/sw.js", "javascript"), ("/public/images/flowcore-og-image.webp", "image/webp")]:
             status, headers, body = get(path, host)
