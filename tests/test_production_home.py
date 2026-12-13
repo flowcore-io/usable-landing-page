@@ -65,6 +65,16 @@ class ProductionHomepageTests(unittest.TestCase):
                 self.assertTrue(page.schema)
                 self.assertNotRegex(json.dumps(page.schema), r'"(?:offers|price|aggregateRating)"')
 
+    def test_legacy_bookmarks_target_matching_sections_without_javascript(self):
+        for filename in HOMES.values():
+            html = (ROOT / filename).read_text()
+            for section, aliases in {"solutions": ["taenastur", "loysnir", "skeid"],
+                                     "team": ["um-okkum", "toymid"], "contact": ["kontakt"]}.items():
+                closing = "</article>" if section == "solutions" else "</section>"
+                target = html.split(f'id="{section}"', 1)[1].split(closing, 1)[0]
+                for alias in aliases:
+                    self.assertIn(f'id="{alias}"', target, (filename, section, alias))
+
     def test_one_unified_product_entry_and_supported_secondary_journeys(self):
         for lang, filename in HOMES.items():
             html = (ROOT / filename).read_text()

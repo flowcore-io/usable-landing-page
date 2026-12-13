@@ -85,6 +85,17 @@ function renderHomepage(language) {
   if (language === 'fo') {
     html = html.replace('</head>', `  <script defer src="${cacheURL('/scripts/newsletter.js')}"></script>\n</head>`);
   }
+  // Fragments survive the VILT redirect but never reach the server. Keep
+  // native anchors on all locales so language switches preserve bookmarks.
+  const legacyAnchors = {
+    solutions: ['taenastur', 'loysnir', 'skeid'],
+    team: ['um-okkum'], // The source already includes #toymid.
+    contact: ['kontakt'],
+  };
+  for (const [section, aliases] of Object.entries(legacyAnchors)) {
+    const spans = aliases.map(id => `<span id="${id}" class="legacy-anchor" aria-hidden="true"></span>`).join('');
+    html = html.replace(new RegExp(`<(section|article) [^>]*id="${section}"[^>]*>`), match => match + spans);
+  }
   // Preserve only the existing allowlisted acquisition query keys on account entry.
   html = html.replace(/<a ([^>]*href="https:\/\/(?:usable\.dev\/login|chat\.usable\.dev\/api\/auth\/signin|web-analytics\.usable\.dev\/auth\/signin)[^>]*?)>/g, '<a $1 data-preserve-campaign="true">');
   const copy = LABELS[language];
