@@ -33,10 +33,12 @@ def check(base):
         status, headers, body = get(path)
         assert status == 200, (path, status)
         checks.append({"path": path, "status": status, "type": headers.get("Content-Type")})
-    for lang, path in [("en", "/"), ("fo", "/fo/"), ("da", "/da/")]:
+    for lang, path in [("en", "/"), ("en", "/en/"), ("fo", "/fo/"), ("da", "/da/")]:
         status, headers, body = get(path)
         assert f'<html lang="{lang}"'.encode() in body, path
         assert headers.get("Cache-Control") == "no-cache", path
+    assert get("/en/?utm_source=vilt")[2] == get("/")[2]
+    checks.append({"path": "/en/", "status": 200, "language": "en"})
     private = ["/.env.local", "/.git/config", "/AGENTS.md", "/opendesign/index.html", "/homepage/en.html", "/build/homepage.js", "/dist/index.html", "/package.json", "/tmp/private-test", "/scripts/dev_server.py", "/scripts/validate-clearhaus-compliance.js"]
     for path in private:
         status, _, _ = get(path)
