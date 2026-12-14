@@ -28,7 +28,7 @@ def check(base):
         except urllib.error.HTTPError as error:
             return error.code, error.headers, error.read()
 
-    public = ["/healthz", "/", "/fo/", "/da/", "/privacy", "/fo/privacy", "/pricing", "/fo/subscription-terms", "/blog/connect-an-ai-agent-to-usable-with-auth-md", "/assets/home/fonts/Outfit-VariableFont_wght.ttf", "/assets/home/usable-media-kit-v1.1.zip", "/.well-known/microsoft-identity-association.json", "/docs/evidence/auth-md/auth-md-guide-mobile.png"]
+    public = ["/healthz", "/explore/", "/explore/fo/", "/explore/da/", "/explore/guide.js", "/explore/host.webp", "/explore/site.css", "/", "/fo/", "/da/", "/privacy", "/fo/privacy", "/pricing", "/fo/subscription-terms", "/blog/connect-an-ai-agent-to-usable-with-auth-md", "/assets/home/fonts/Outfit-VariableFont_wght.ttf", "/assets/home/usable-media-kit-v1.1.zip", "/.well-known/microsoft-identity-association.json", "/docs/evidence/auth-md/auth-md-guide-mobile.png"]
     for path in public:
         status, headers, body = get(path)
         assert status == 200, (path, status)
@@ -57,7 +57,7 @@ def check(base):
                 assert b"registration.unregister()" in body
             checks.append({"host": host, "path": path, "status": status})
         assert get("/unrelated", host)[0] == 404
-    private = ["/.env.local", "/.git/config", "/AGENTS.md", "/opendesign/index.html", "/homepage/en.html", "/build/homepage.js", "/dist/index.html", "/package.json", "/tmp/private-test", "/scripts/dev_server.py", "/scripts/validate-clearhaus-compliance.js"]
+    private = ["/explore/server.cjs", "/explore/runtime.cjs", "/guide/ask", "/guide/company", "/concepts/halo/", "/.env.local", "/.git/config", "/AGENTS.md", "/opendesign/index.html", "/homepage/en.html", "/build/homepage.js", "/dist/index.html", "/package.json", "/tmp/private-test", "/scripts/dev_server.py", "/scripts/validate-clearhaus-compliance.js"]
     for path in private:
         status, _, _ = get(path)
         assert status == 404, (path, status)

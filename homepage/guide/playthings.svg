@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<style>g{display:none}g:target{display:block}</style>
+<g id="sun"><path fill="#ff8b3d" d="M50 0L61 16 80 10 81 30 99 36 88 52 98 69 78 72 74 92 57 85 43 100 34 81 13 84 18 65 0 53 16 40 7 21 29 22Z"/><circle fill="#ffcb35" cx="50" cy="50" r="31"/><path d="M40 46v5m20-5v5M43 59q8 9 15 0" stroke="#70422e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g id="flower"><path d="M53 47q10 19-1 51" fill="none" stroke="#326e54" stroke-width="6"/><path fill="#468462" d="M53 90Q15 94 10 62Q51 63 53 90M55 83Q57 54 91 56Q84 83 55 83"/><path fill="#ff795e" d="M50 18Q20-6 17 22Q13 38 33 36Q8 61 38 63Q53 62 51 46Q72 74 81 48Q86 32 64 31Q93 12 70 4Q56-1 50 18"/><circle cx="49" cy="32" r="14" fill="#ffd050"/></g>
+<g id="kite"><path d="M40 55Q80 76 47 86T4 74" stroke="#305777" stroke-width="4" fill="none"/><path d="M15 15L77 3 95 52 39 70Z" fill="#ffb328"/><path d="M15 15L56 34 39 70M77 3L56 34 95 52" fill="#ef573e"/><path d="M79 77L54 73 64 93Z" fill="#28797a"/></g>
+</svg>

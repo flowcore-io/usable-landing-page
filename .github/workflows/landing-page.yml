@@ -1,0 +1,79 @@
+name: Verify and package landing page
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the generated site and guide
+        run: |
+          node build.js
+          git diff --exit-code
+          python3 -m unittest discover -s tests
+          node --test tests/guide.test.cjs
+      - name: Check the homepage handoff and saved guides in Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/browser/bin/python" tests/check_guide_entry.py --isolated
+      - name: Build and test the AKS image
+        run: |
+          docker build --platform linux/amd64 -t usable-landing-page:review .
+          bash scripts/check-landing-container.sh usable-landing-page:review
+      - name: Save tested image
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: docker save usable-landing-page:review -o "$RUNNER_TEMP/site.tar"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: landing-page
+          path: ${{ runner.temp }}/site.tar
+          retention-days: 1
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: landing-page
+          path: ${{ runner.temp }}
+      - run: docker load -i "$RUNNER_TEMP/site.tar"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::305363105399:role/ECRGithubManager
+          aws-region: eu-west-1
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+      - name: Publish the tested image for GitOps review
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          set -euo pipefail
+          repo=usable-landing-page
+          tag="sha-$GITHUB_SHA"
+          aws ecr describe-repositories --repository-names "$repo" >/dev/null ||
+            aws ecr create-repository --repository-name "$repo" --image-tag-mutability IMMUTABLE >/dev/null
+          docker tag "$repo:review" "$REGISTRY/$repo:$tag"
+          docker push "$REGISTRY/$repo:$tag" | tee "$RUNNER_TEMP/push.log"
+          digest=$(aws ecr describe-images --repository-name "$repo" --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          grep -F "digest: $digest " "$RUNNER_TEMP/push.log"
+          printf 'For usable-manifests, set usableLandingPage.deployment.tag to `%s` and digest to `%s`.\n' "$tag" "$digest" >> "$GITHUB_STEP_SUMMARY"

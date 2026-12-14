@@ -79,7 +79,7 @@ class AcquisitionFunnelLinksTest(unittest.TestCase):
         self.assertLess(
             nginx_conf.index("server_name www.usable.dev _"),
             nginx_conf.index("server_name usable.dev"),
-            "The serving/default server must come before the apex redirect so Fly health checks do not get 308s",
+            "The serving/default server must come before the apex redirect so Kubernetes health checks do not get 308s",
         )
 
     def test_account_entries_preserve_campaign_attribution(self):

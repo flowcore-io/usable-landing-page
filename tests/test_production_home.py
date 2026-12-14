@@ -96,10 +96,10 @@ class ProductionHomepageTests(unittest.TestCase):
     def test_faroese_newsletter_uses_the_live_service_and_explicit_consent(self):
         html = (ROOT / HOMES["fo"]).read_text()
         page = Page(html)
-        form, = [a for t, a in page.tags if t == "form"]
+        form, = [a for t, a in page.tags if t == "form" and a.get("id") == "newsletter-form"]
         self.assertEqual(form["action"], "https://usable.fo/api/newsletter")
         self.assertEqual(form["method"], "post")
-        inputs = {a["name"]: a for t, a in page.tags if t == "input"}
+        inputs = {a["name"]: a for t, a in page.tags if t == "input" and "name" in a}
         self.assertEqual(inputs["email"]["type"], "email")
         self.assertIn("required", inputs["email"])
         self.assertIn("required", inputs["consent"])

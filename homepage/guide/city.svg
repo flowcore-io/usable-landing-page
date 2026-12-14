@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 300">
+<defs>
+ <linearGradient id="facade" x2="1" y2="1"><stop stop-color="#c3e2ff"/><stop offset="1" stop-color="#347cbf"/></linearGradient>
+ <pattern id="windows" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H10M0 0V10" fill="none" stroke="#0a2440" stroke-width="3"/></pattern>
+ <pattern id="stripes" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M1 0V8" stroke="#fbfaf7" stroke-width="2"/></pattern>
+ <g id="building"><path d="M0 0l75 -24 54 19v196l-55 18-74-24" fill="#174977"/><path d="M0 0l75 -24v202L0 185" fill="url(#facade)"/><path d="M0 0l75 -24v202L0 185" fill="url(#windows)"/><path d="M75 -24l54 19v194l-54 14" fill="url(#stripes)" opacity=".4"/></g>
+ <clipPath id="base"><rect width="590" height="270"/></clipPath>
+</defs>
+<g clip-path="url(#base)">
+ <circle cx="350" cy="154" r="131" fill="#fcaf2a"/>
+ <path d="M0 244h37v-79h41v-32h29v-12h41v110h256v-98h68v-30h35v64h46v76h37v80H0" fill="#347cbf"/>
+ <use href="#building" transform="translate(85 170) scale(.74)"/>
+ <use href="#building" transform="translate(168 111) scale(1.1)"/>
+ <use href="#building" transform="translate(320 60) scale(1.2)"/>
+ <use href="#building" transform="translate(423 157) scale(.95)"/>
+ <path d="M0 270L350 231L590 253V300H0Z" fill="#06182b"/>
+ <g fill="none" stroke="#f5fffd" stroke-width="4" stroke-linecap="round"><path d="M139 69q10 0 14 10q6-12 17-12M208 39q8 1 11 7q4-9 12-10M169 41q6 1 8 5q4-6 9-6"/></g>
+</g></svg>

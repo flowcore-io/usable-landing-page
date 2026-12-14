@@ -21,6 +21,8 @@ No package install or new dependencies are required. Node 22+ and Python's stand
 node build.js
 node build.js
 python3 -m unittest discover -s tests
+node --test tests/guide.test.cjs
+node --check scripts/carousel.js
 node --check scripts/home.js
 node --check scripts/campaign-attribution.js
 node --check scripts/web-analytics.js
@@ -28,11 +30,26 @@ node --check scripts/web-analytics.js
 
 The second build must report zero changed homepage outputs and zero versioned HTML updates. Shared legacy assets and homepage resources have content-derived cache keys. The build also refreshes `dist/`.
 
-For production-equivalent verification:
+## Homepage guide
+
+The homepage opens on the existing overview. The guide arrow, left and right keys or a swipe reveal a second slide. Selecting a day updates the local customer reply without a network request. Submitting a role opens the corresponding `/explore/` locale. A one-use nonce in the fragment identifies a tab-scoped introduction valid for 60 seconds. The receiving page clears the fragment and removes the introduction from session storage before lookup. If session storage is blocked the introduction stays on the homepage with a retry message. Empty guide URLs, invalid handoffs and unsaved reloads return to the homepage guide slide. Saving keeps the current page open and refresh restores the saved chapters locally for seven days. Never put visitor text in a URL or analytics event.
+
+The build copies only the selected guide's public assets. Node runs the API on container loopback. nginx serves the site and forwards only `/guide/ask` and `/guide/company` without response buffering. Deploy the same container on port 8080. Keep TLS at the trusted edge and preserve the canonical host and Origin. The guide accepts only `https://www.usable.dev` and uses Secure, HttpOnly, SameSite=Strict cookies. The Kubernetes ingress terminates TLS. Keep the existing hostnames and migrate their DNS only after preflight.
+
+Provision both keys in the Kubernetes Secret `usable-landing-page-credentials` in namespace `usable` at runtime. Missing values prevent startup. For an offline container routing test use disposable non-secret placeholders and mock external calls.
+
+- `embed-key` → `USABLE_GUIDE_EMBED_KEY` must be a stateless, origin-restricted Usable Chat embed scoped to Usable Public with only workspace and fragment read/search. Set an upstream spending limit before exposure.
+- `word-list-token` → `USABLE_GUIDE_WORD_LIST_TOKEN` must be a dedicated read-only credential for the [Faroese corrections fragment](https://usable.dev/dashboard/workspaces/b0881475-b514-405d-912e-1aa4428a5eb9/fragments/b08287a7-622e-4f15-81f3-f393dfe0c3d4). Personal tokens and preview keys are unsuitable.
+
+Keep one replica for the in-memory conversation and workplace state. A restart or replacement clears it. Before scaling out, provide shared session storage and shared rate limits. The current listener bounds concurrent requests, stored profiles and sessions. The NetworkPolicy restricts HTTP traffic to the nginx namespace. Confirm that the controller replaces X-Real-IP, that separate visitors have independent limits and that the edge enforces the spending budget before rollout. See [guide behavior](homepage/guide/README.md).
+
+Before sending public traffic, test the approved embed at the canonical origin, the word list, workplace confirmation, streaming and a second question. Preserve the previous image for rollback. No customer forms need to be submitted.
+
+For production-equivalent verification
 
 ```sh
 docker build -t usable-landing-page:verify .
-docker run --rm -p 127.0.0.1:8080:8080 usable-landing-page:verify
+docker run --rm -p 127.0.0.1:8080:8080 -e USABLE_GUIDE_EMBED_KEY -e USABLE_GUIDE_WORD_LIST_TOKEN usable-landing-page:verify
 ```
 
 Use the container to verify `/healthz`, all three home routes, native downloads, legacy Faroese pages, canonical-host redirects and protected-path 404s. `scripts/dev_server.py` remains a legacy convenience; nginx is the routing authority.
@@ -63,14 +80,13 @@ published English, Faroese and Danish forms and their verified response handling
 Forms are hosted in a dedicated private workspace; respondents need no account.
 Legacy Faroese pages use `data-i18n-href` to localize the form destination.
 
-## Production release
+## Production release on Kubernetes
 
-The real host is Fly.io app `usable-landing-page` in Amsterdam, not GitHub Pages. Pushing Git alone does not deploy. Use a reviewed Conventional Commit/PR and an exact clean committed source tree for deployment, so unrelated local modifications cannot leak into a release.
+Use the Azure EU cluster, namespace `usable`. Argo CD reconciles [flowcore-io/usable-manifests](https://github.com/flowcore-io/usable-manifests) with `configuration/azure-eu.yaml`. The landing page and guide share one Linux AMD64 image. Never deploy the guide by itself.
 
-```sh
-flyctl deploy -a usable-landing-page --yes
-```
+1. Review both repositories. The companion Helm template remains disabled until a verified image and credentials are available. A merged site PR alone sends no traffic.
+2. Merging to `main` runs **Verify and package landing page**. A manual run from `main` is also available. It runs the regressions, tests the non-root container with a read-only filesystem, and publishes that image to ECR in eu-west-1. The workflow summary includes its full commit-based image tag and immutable registry digest. For local checks run `docker build --platform linux/amd64 -t usable-landing-page:verify .` and `bash scripts/check-landing-container.sh usable-landing-page:verify`.
+3. Provision the credentials above. In the manifest repository set `usableLandingPage.deployment.tag` and `digest` to the workflow output. Set `enabled: true` with `hosts: []` first. Review and merge this private stage, verify Argo sync, image digest, health and the internal Service on 8080.
+4. Follow the companion repository's hostname and certificate checklist. Check HTTPS against the cluster before DNS changes, including streaming, locale redirects, newsletter session, terms, downloads, and Flowcore legacy redirects. Keep the existing analytics property and tracker integrity. Verify both IPv4 and IPv6 routing after cutover. Keep the previous host available until the DNS rollback window closes.
 
-Fly authentication is user-scoped; never put its token in this repository or logs. Validate the final image, then verify the live canonical EN/FO/DA pages, script/style hashes, public media ZIP, old routes, aliases, analytics and protected-path 404s. Preserve the exact `www.usable.dev` UWA property and pinned tracker integrity; do not create a second Faroese analytics property.
-
-OpenDesign artifacts remain local review/source material under `opendesign/` and are excluded from deployment. Keep the pre-existing user changes in `translations/fo.json` separate from this release.
+OpenDesign artifacts stay outside the production build.

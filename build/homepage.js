@@ -70,6 +70,9 @@ function metadata(language, source) {
 function renderHomepage(language) {
   let html = read(`homepage/${language}.html`);
   html = html.replace(/\s*<meta name="robots" content="noindex, nofollow">/, '');
+  const carousel = require('./carousel');
+  html = html.replace(/(<section class="hero" aria-labelledby="hero-title">)([\s\S]*?)<\/section>/, (_, start, overview) =>
+    start.replace('class="hero"', 'class="hero" data-slide="0"') + carousel(language, overview) + '</section>');
   const seo = metadata(language, html);
   html = html.replace(/<title>[\s\S]*?<\/title>/, seo).replace(/\n\s*<link rel="alternate" hreflang="(?:en|fo|da)" href="usable-[^"]+\.html">/g, '');
   for (const [file, route] of Object.entries({ 'usable-dev.html': '/', 'usable-fo.html': '/fo/', 'usable-da.html': '/da/' })) {
@@ -79,6 +82,7 @@ function renderHomepage(language) {
   html = html.replace(/\s*<link rel="stylesheet" href="(?:tokens|landing)\.css">/g, '');
   html = html.replace('<script src="landing.js" defer></script>', `<link rel="stylesheet" href="${cacheURL('/styles/home/home.min.css')}">
   <script defer src="${cacheURL('/scripts/home.js')}"></script>
+  <script defer src="${cacheURL('/scripts/carousel.js')}"></script>
   <script defer src="${cacheURL('/scripts/web-analytics.js')}"></script>
   <script defer src="${cacheURL('/scripts/campaign-attribution.js')}"></script>`);
   html = html.replace(/(src|href)="(\/assets\/home\/[^"?#]+)(?:\?[^"#]*)?"/g, (_, attribute, url) => `${attribute}="${cacheURL(url)}"`);
@@ -114,7 +118,7 @@ function renderHomepage(language) {
 function buildHomepages(minifyCSS) {
   let tokens = read('styles/home/tokens.css');
   tokens = tokens.replace('url("/assets/home/fonts/Outfit-VariableFont_wght.ttf")', `url("${cacheURL('/assets/home/fonts/Outfit-VariableFont_wght.ttf')}")`);
-  const css = minifyCSS(tokens + '\n' + read('styles/home/landing.css'));
+  const css = minifyCSS(tokens + '\n' + read('styles/home/landing.css') + '\n' + read('styles/home/carousel.css'));
   let changed = Number(writeChanged('styles/home/home.min.css', css));
   for (const [language, locale] of Object.entries(LOCALES)) changed += Number(writeChanged(locale.output, renderHomepage(language)));
   return { changed, locales: Object.keys(LOCALES) };

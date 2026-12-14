@@ -98,7 +98,7 @@ html[lang="fo"] .hero__title { font-size: clamp(3.5rem, 6.5vw, 5.8rem); }
 .section-intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: end; }
 .section-intro__heading { font-size: clamp(2.25rem, 3.1vw, 2.75rem); line-height: 1.13; letter-spacing: -0.035em; margin-top: 1.3rem; }
 .section-intro__body { color: var(--text-on-paper); font-size: 1.1875rem; line-height: 1.65; max-width: 27rem; padding-bottom: 0.25rem; }
-.offering-grid { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-on-paper); }
+.offering-grid { margin-top: 4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-on-paper); }
 .offering { display: flex; flex-direction: column; padding: 2.2rem 2.1rem 0; border-left: 1px solid var(--rule-on-paper); }
 .offering:first-child { padding-left: 0; border-left: 0; }
 .offering:last-child { padding-right: 0; }
@@ -118,12 +118,12 @@ html[lang="fo"] .hero__title { font-size: clamp(3.5rem, 6.5vw, 5.8rem); }
 
 /* The published team portraits remain unchanged, with equal treatment. */
 .team { padding-bottom: 4.5rem; }
-.team > .container { border-top: 1px solid var(--rule-on-paper); padding-top: 3.5rem; }
+.team > .container { border-top: 1px solid var(--rule-on-paper); padding-top: 4rem; }
 .team__intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: end; }
 .team__heading { margin-top: 1.25rem; font-size: clamp(2.25rem, 3.1vw, 2.75rem); line-height: 1.13; letter-spacing: -0.035em; }
 .team__description { color: var(--text-on-paper); max-width: 30rem; font-size: 1.0625rem; line-height: 1.7; }
 .team__intro .text-link { margin-top: 0.75rem; }
-.team__grid { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+.team__grid { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1.5rem 1rem; }
 .team__person figure { margin: 0; }
 .team__portrait { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border: 1px solid var(--rule-on-paper); }
 .team__person figcaption { margin-top: 0.65rem; font-size: 1rem; font-weight: 500; }
@@ -355,8 +355,8 @@ html[lang="fo"] .hero__title { font-size: clamp(3.5rem, 6.5vw, 5.8rem); }
   .section-intro { grid-template-columns: 1fr; gap: 1.5rem; }
   .section-intro__heading { font-size: 2.25rem; }
   .section-intro__body { font-size: 1.0625rem; }
-  .offering-grid { grid-template-columns: 1fr; margin-top: 2rem; border-top: 0; }
-  .offering, .offering:first-child, .offering:last-child { padding: 1.75rem 0 2rem; border-left: 0; border-top: 1px solid var(--rule-on-paper); }
+  .offering-grid { grid-template-columns: 1fr; margin-top: 2.5rem; border-top: 0; }
+  .offering, .offering:first-child, .offering:last-child { padding: 2rem 0 2.25rem; border-left: 0; border-top: 1px solid var(--rule-on-paper); }
   .offering:last-child { padding-bottom: 0; }
   .offering__top { margin-bottom: 1rem; }
   .offering__mark { width: 68px; height: 68px; }
@@ -367,10 +367,10 @@ html[lang="fo"] .hero__title { font-size: clamp(3.5rem, 6.5vw, 5.8rem); }
   .offering__use-copy { min-height: 0; }
   .offerings__connection { margin-top: 2rem; font-size: 0.875rem; }
   .team { padding-bottom: 3.25rem; }
-  .team > .container { padding-top: 2.5rem; }
+  .team > .container { padding-top: 3rem; }
   .team__intro, .newsletter__layout { grid-template-columns: 1fr; gap: 1.5rem; }
   .team__description { font-size: 1rem; }
-  .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 1rem; margin-top: 1.75rem; }
+  .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 1rem; margin-top: 2.25rem; }
   .team__person figcaption { font-size: 0.9375rem; }
   .newsletter { padding-block: 3.25rem; }
   .newsletter__heading { font-size: 2.5rem; }
@@ -392,7 +392,7 @@ html[lang="fo"] .hero__title { font-size: clamp(3.5rem, 6.5vw, 5.8rem); }
   .governance__principle { grid-template-columns: 1.5rem 1fr; gap: 0.75rem; }
   .governance__principle-copy { font-size: 0.9375rem; }
   .portfolio__heading { font-size: 2.25rem; }
-  .portfolio__grid { grid-template-columns: 1fr; gap: 1.75rem 1.5rem; }
+  .portfolio__grid { grid-template-columns: 1fr; gap: 2.25rem 1.5rem; }
   .portfolio__name { font-size: 1.25rem; }
   .portfolio__description { font-size: 0.875rem; }
   .contact { padding-block: 3rem; }

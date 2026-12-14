@@ -3,7 +3,7 @@
   const homeRoutes = { en: '/', fo: '/fo/', da: '/da/' };
   let savedLanguage;
   try { savedLanguage = localStorage.getItem('usable-lang'); } catch { /* URL-based language still works. */ }
-  if (window.location.pathname === '/' && ['fo', 'da'].includes(savedLanguage)) {
+  if (window.location.pathname === '/' && window.location.hash !== '#guide' && ['fo', 'da'].includes(savedLanguage)) {
     document.documentElement.dataset.localeRedirecting = 'true';
     const hash = window.location.hash === '#tidindabraev' && savedLanguage !== 'fo' ? '#contact' : window.location.hash;
     window.location.replace(homeRoutes[savedLanguage] + window.location.search + hash);
