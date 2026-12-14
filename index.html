@@ -30,8 +30,9 @@
   <meta name="twitter:image" content="https://www.usable.dev/assets/images/Brand/Usable_og_image_dark.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.usable.dev/#organisation","name":"Usable","url":"https://www.usable.dev/","logo":"https://www.usable.dev/assets/home/media-kit/logos/usable-dark.png"},{"@type":"WebSite","@id":"https://www.usable.dev/#website","name":"Usable","url":"https://www.usable.dev/","publisher":{"@id":"https://www.usable.dev/#organisation"},"inLanguage":["en","fo","da"]},{"@type":"WebPage","@id":"https://www.usable.dev/#webpage","url":"https://www.usable.dev/","name":"Usable — Never start from scratch twice","description":"Governed organisational memory, conversational AI and expert help. Build on what your organisation has already learned.","inLanguage":"en","isPartOf":{"@id":"https://www.usable.dev/#website"}}]}</script>
   <link rel="preload" href="/assets/home/fonts/Outfit-VariableFont_wght.ttf?v=bccf9dda25dd" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles/home/home.min.css?v=413f12e1baa9">
-  <script defer src="/scripts/home.js?v=09df24cb684f"></script>
+  <link rel="stylesheet" href="/styles/home/home.min.css?v=49002d6e1d07">
+  <script defer src="/scripts/home.js?v=0e658a590fd2"></script>
+  <script defer src="/scripts/carousel.js?v=981d5d4a7ee2"></script>
   <script defer src="/scripts/web-analytics.js?v=bfabedbec401"></script>
   <script defer src="/scripts/campaign-attribution.js?v=f890b6634a73"></script>
 </head>
@@ -61,7 +62,10 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-slide="0" aria-labelledby="hero-title"><div class="scene" aria-hidden="true"><canvas id="far"></canvas><canvas id="near"></canvas></div>
+<div class="tools container"><button class="pause" type="button" aria-label="Pause motion" data-resume="Resume motion" data-pause="Pause motion">Ⅱ</button><span class="indicator" aria-hidden="true"><i></i><i></i></span><button class="jump" type="button" aria-controls="slides" data-next="Try the guide" data-back="Back to overview"><span>Try the guide</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></i></button></div>
+<div class="slides" id="slides">
+<div class="pane original">
       <div class="container hero__layout">
         <div class="hero__copy">
           <p class="eyebrow hero__eyebrow">Organisational memory for people and AI.</p>
@@ -98,7 +102,34 @@
           <figcaption class="memory-scene__caption">Available through Usable Chat or supported external AI tools.</figcaption>
         </figure>
       </div>
-    </section>
+    </div>
+<div class="pane guide" inert aria-labelledby="guide-question">
+<div class="container hello">
+<div class="guide-copy">
+<div class="guide-heading"><p class="eyebrow hero__eyebrow" id="tag">Usable in action</p><a class="open-saved" hidden href="/explore/#saved">Open saved page ↗</a></div>
+<h2 id="guide-question">What do you <span>do for work?</span></h2><p class="hero__description" id="guide-intro" data-demo="Change the day in the note to see the reply update." data-text="Tell me a little about your work. I’ll show you where Usable could help in a typical day." data-example-title="I work in customer service.">Tell me a little about your work. I’ll show you where Usable could help in a typical day.</p>
+<div class="guide-start">
+<div class="experience" role="group" aria-label="Experience with AI"><button type="button" aria-pressed="false" data-experience="new">New to AI</button><button type="button" aria-pressed="false" data-experience="regular">I use AI</button><button type="button" aria-pressed="false" data-experience="builder">I build with AI</button></div>
+<form class="field" action="/explore/" autocomplete="off"><input required maxlength="900" placeholder="I work in…" aria-label="What do you do for work?" aria-describedby="guide-notice"><button class="send" aria-label="Show me"><span>Show me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></form>
+<p class="storage-error" role="alert" hidden>Allow browser storage to use the guide, then try again.</p>
+<div class="role-examples"><span>Try</span><button type="button" data-ask="I work in finance">Finance <span aria-hidden="true">↗</span></button><button type="button" data-ask="I teach preschool">Preschool <span aria-hidden="true">↗</span></button><button type="button" data-ask="I run a small business">Small business <span aria-hidden="true">↗</span></button></div>
+<p id="guide-notice">I may check your workplace’s name with ROR, GLEIF or Wikidata outside the EU. I’ll ask before using a match.</p>
+</div>
+</div>
+<div class="artist">
+<div class="demo-note" id="guide-demo" hidden>
+<label for="guide-day"><img src="/assets/home/media-kit/icons/memory-colour.svg?v=26bb1ca53ba9" alt="">Usable Memory</label><p><span class="source">The customer requested delivery on</span> <select id="guide-day" aria-label="The customer requested delivery on"><option>Monday</option><option>Tuesday</option></select></p>
+<div class="replyLabel"><img src="/assets/home/media-kit/icons/chat-colour.svg?v=d079b8bff7ad" alt="">Usable Chat</div><p class="answer" data-prefix="Hello! As requested, we’ve moved your delivery to " data-suffix="." aria-live="polite"></p></div>
+<svg class="pool" aria-hidden="true" viewBox="0 0 600 600">
+<defs>
+ <radialGradient id="light"><stop stop-color="#b1e4ff" stop-opacity=".63"/><stop offset=".3" stop-color="#57b6ff" stop-opacity=".42"/><stop offset="1" stop-color="#347cbf" stop-opacity="0"/></radialGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#4d98d7" stop-opacity=".05"/><stop offset=".65" stop-color="#93cbff"/><stop offset="1" stop-color="#4f95dc" stop-opacity=".18"/></linearGradient>
+</defs><ellipse cx="300" cy="452" rx="275" ry="73" fill="url(#light)"/>
+<g fill="none" stroke="url(#edge)" stroke-width="1.5"><ellipse cx="300" cy="450" rx="190" ry="43"/><ellipse cx="300" cy="450" rx="235" ry="59" opacity=".72"/><ellipse cx="300" cy="450" rx="281" ry="74" opacity=".5"/></g>
+</svg>
+<div class="host"><img src="/explore/host.webp" width="801" height="725" alt="" fetchpriority="low"></div>
+<button class="sample" type="button" aria-expanded="false" aria-controls="guide-demo" title="Try an example" data-open-label="Try an example" data-back-label="Back to the guide"><span class="products"><img src="/assets/home/media-kit/icons/memory-colour.svg?v=26bb1ca53ba9" alt="">Usable Memory <b>+</b> <img src="/assets/home/media-kit/icons/chat-colour.svg?v=d079b8bff7ad" alt=""> Usable Chat <span aria-hidden="true">↗</span></span><span hidden>← Back to the guide</span></button>
+</div></div></div></div></section>
     <section class="offerings" id="offerings" aria-labelledby="offerings-title">
       <div class="container">
         <div class="section-intro">

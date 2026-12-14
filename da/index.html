@@ -30,8 +30,9 @@
   <meta name="twitter:image" content="https://www.usable.dev/assets/images/Brand/Usable_og_image_dark.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.usable.dev/#organisation","name":"Usable","url":"https://www.usable.dev/","logo":"https://www.usable.dev/assets/home/media-kit/logos/usable-dark.png"},{"@type":"WebSite","@id":"https://www.usable.dev/#website","name":"Usable","url":"https://www.usable.dev/","publisher":{"@id":"https://www.usable.dev/#organisation"},"inLanguage":["en","fo","da"]},{"@type":"WebPage","@id":"https://www.usable.dev/da/#webpage","url":"https://www.usable.dev/da/","name":"Usable — Start aldrig helt forfra to gange","description":"Organisatorisk hukommelse med klare rammer, samtaler med AI og hjælp fra eksperter. Byg videre på det, din organisation allerede har lært.","inLanguage":"da","isPartOf":{"@id":"https://www.usable.dev/#website"}}]}</script>
   <link rel="preload" href="/assets/home/fonts/Outfit-VariableFont_wght.ttf?v=bccf9dda25dd" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles/home/home.min.css?v=413f12e1baa9">
-  <script defer src="/scripts/home.js?v=09df24cb684f"></script>
+  <link rel="stylesheet" href="/styles/home/home.min.css?v=49002d6e1d07">
+  <script defer src="/scripts/home.js?v=0e658a590fd2"></script>
+  <script defer src="/scripts/carousel.js?v=981d5d4a7ee2"></script>
   <script defer src="/scripts/web-analytics.js?v=bfabedbec401"></script>
   <script defer src="/scripts/campaign-attribution.js?v=f890b6634a73"></script>
 </head>
@@ -61,7 +62,10 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-slide="0" aria-labelledby="hero-title"><div class="scene" aria-hidden="true"><canvas id="far"></canvas><canvas id="near"></canvas></div>
+<div class="tools container"><button class="pause" type="button" aria-label="Sæt bevægelse på pause" data-resume="Fortsæt bevægelse" data-pause="Sæt bevægelse på pause">Ⅱ</button><span class="indicator" aria-hidden="true"><i></i><i></i></span><button class="jump" type="button" aria-controls="slides" data-next="Prøv guiden" data-back="Tilbage til overblikket"><span>Prøv guiden</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></i></button></div>
+<div class="slides" id="slides">
+<div class="pane original">
       <div class="container hero__layout">
         <div class="hero__copy">
           <p class="eyebrow hero__eyebrow">Organisatorisk hukommelse for mennesker og AI.</p>
@@ -98,7 +102,34 @@
           <figcaption class="memory-scene__caption">Tilgængelig gennem Usable Chat eller understøttede eksterne AI-værktøjer.</figcaption>
         </figure>
       </div>
-    </section>
+    </div>
+<div class="pane guide" inert aria-labelledby="guide-question">
+<div class="container hello">
+<div class="guide-copy">
+<div class="guide-heading"><p class="eyebrow hero__eyebrow" id="tag">Usable i praksis</p><a class="open-saved" hidden href="/explore/da/#saved">Åbn gemt side ↗</a></div>
+<h2 id="guide-question">Hvad arbejder <span>du med?</span></h2><p class="hero__description" id="guide-intro" data-demo="Skift dagen i noten, og se svaret ændre sig." data-text="Fortæl mig lidt om dit arbejde. Så viser jeg dig, hvordan Usable kan hjælpe i hverdagen." data-example-title="Jeg arbejder med kundeservice.">Fortæl mig lidt om dit arbejde. Så viser jeg dig, hvordan Usable kan hjælpe i hverdagen.</p>
+<div class="guide-start">
+<div class="experience" role="group" aria-label="Erfaring med AI"><button type="button" aria-pressed="false" data-experience="new">Ny med AI</button><button type="button" aria-pressed="false" data-experience="regular">Jeg bruger AI</button><button type="button" aria-pressed="false" data-experience="builder">Jeg bygger med AI</button></div>
+<form class="field" action="/explore/da/" autocomplete="off"><input required maxlength="900" placeholder="Jeg arbejder med…" aria-label="Hvad arbejder du med?" aria-describedby="guide-notice"><button class="send" aria-label="Vis mig"><span>Vis mig</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></form>
+<p class="storage-error" role="alert" hidden>Guiden kræver adgang til browserens lager. Tillad adgang, og prøv igen.</p>
+<div class="role-examples"><span>Prøv</span><button type="button" data-ask="Jeg arbejder med økonomi">Økonomi <span aria-hidden="true">↗</span></button><button type="button" data-ask="Jeg arbejder i en børnehave">Børnehave <span aria-hidden="true">↗</span></button><button type="button" data-ask="Jeg driver en lille virksomhed">Lille virksomhed <span aria-hidden="true">↗</span></button></div>
+<p id="guide-notice">Jeg kan slå arbejdspladsens navn op hos ROR, GLEIF eller Wikidata uden for EU. Jeg spørger, før jeg bruger et resultat.</p>
+</div>
+</div>
+<div class="artist">
+<div class="demo-note" id="guide-demo" hidden>
+<label for="guide-day"><img src="/assets/home/media-kit/icons/memory-colour.svg?v=26bb1ca53ba9" alt="">Usable Memory</label><p><span class="source">Kunden har bedt om levering</span> <select id="guide-day" aria-label="Kunden har bedt om levering"><option>mandag</option><option>tirsdag</option></select></p>
+<div class="replyLabel"><img src="/assets/home/media-kit/icons/chat-colour.svg?v=d079b8bff7ad" alt="">Usable Chat</div><p class="answer" data-prefix="Hej! Vi har flyttet leveringen til " data-suffix=" som aftalt." aria-live="polite"></p></div>
+<svg class="pool" aria-hidden="true" viewBox="0 0 600 600">
+<defs>
+ <radialGradient id="light"><stop stop-color="#b1e4ff" stop-opacity=".63"/><stop offset=".3" stop-color="#57b6ff" stop-opacity=".42"/><stop offset="1" stop-color="#347cbf" stop-opacity="0"/></radialGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#4d98d7" stop-opacity=".05"/><stop offset=".65" stop-color="#93cbff"/><stop offset="1" stop-color="#4f95dc" stop-opacity=".18"/></linearGradient>
+</defs><ellipse cx="300" cy="452" rx="275" ry="73" fill="url(#light)"/>
+<g fill="none" stroke="url(#edge)" stroke-width="1.5"><ellipse cx="300" cy="450" rx="190" ry="43"/><ellipse cx="300" cy="450" rx="235" ry="59" opacity=".72"/><ellipse cx="300" cy="450" rx="281" ry="74" opacity=".5"/></g>
+</svg>
+<div class="host"><img src="/explore/host.webp" width="801" height="725" alt="" fetchpriority="low"></div>
+<button class="sample" type="button" aria-expanded="false" aria-controls="guide-demo" title="Prøv et eksempel" data-open-label="Prøv et eksempel" data-back-label="Tilbage til guiden"><span class="products"><img src="/assets/home/media-kit/icons/memory-colour.svg?v=26bb1ca53ba9" alt="">Usable Memory <b>+</b> <img src="/assets/home/media-kit/icons/chat-colour.svg?v=d079b8bff7ad" alt=""> Usable Chat <span aria-hidden="true">↗</span></span><span hidden>← Tilbage til guiden</span></button>
+</div></div></div></div></section>
     <section class="offerings" id="offerings" aria-labelledby="offerings-title">
       <div class="container">
         <div class="section-intro">

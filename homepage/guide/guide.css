@@ -1,0 +1,89 @@
+@import url(host.css);
+[hidden] { display:none!important }
+.guide { min-height:100svh; display:flex; flex-direction:column }
+.guide header,.guide nav,.guide footer,#ask,.starters,.starters button { display:flex; align-items:center; gap:1rem }
+.guide header,.guide footer { padding:1.6rem 3.6% }
+.guide nav { margin-left:auto; gap:1.6rem }
+.identity { opacity:.82 }
+.guide header button { min-height:44px }
+.guide header button:hover,.guide footer a:hover { text-decoration:underline }
+.guide footer { justify-content:space-between; margin-top:auto }
+.guide footer small { font-size:.85rem }
+.directory { border:1px solid; padding:.55rem 1.1rem; border-radius:2rem }
+.directory b { margin-left:.45rem }
+#ask { width:100% }
+#ask textarea { display:block; font:400 1.2rem/1.4 Outfit,sans-serif; flex:1; min-width:0; padding:0; margin:0; resize:none; background:none; border:none; color:inherit; outline:none; max-height:140px }
+#ask:focus-within { outline:3px solid #72beff; outline-offset:3px }
+#ask textarea::placeholder { color:inherit; opacity:.8 }
+#ask button { width:50px; height:50px; display:grid; place-items:center; border-radius:50%; flex:none; transition:transform .2s }
+#ask button:hover { transform:scale(1.07) }
+#ask svg { width:26px }
+.waiting #ask svg { display:none }
+.waiting #ask button::before { content:''; background:currentColor; width:16px; height:16px; border-radius:3px }
+.waiting [data-ask],.waiting [data-open=history] { pointer-events:none; opacity:.5 }
+.starters { flex-wrap:wrap; gap:.8rem }
+.starters button { gap:.55rem; text-align:left }
+.starters img { width:24px }
+#dialogue { overflow-wrap:anywhere; animation:in .34s ease both }
+@keyframes in { from { opacity:0; transform:translateY(10px) } }
+.visitor { font-size:1rem; opacity:.85; margin-bottom:1rem; white-space:pre-line }
+.answer { font-size:clamp(1.13rem,1.55vw,1.32rem); line-height:1.5; white-space:pre-line }
+.verified { display:block; margin:.75rem 0; font-size:.83rem }
+.follow { text-align:left; margin-top:1rem; font-weight:500 }
+#history { width:min(540px,92vw); padding:1.5rem; border-radius:1.5rem }
+#history .close { float:right }
+#history div { margin-top:1.5rem }
+#history div button { display:block; padding:1rem 0; text-align:left; border-top:1px solid #ccc; width:100%; overflow-wrap:anywhere }
+#history div button:hover { color:#2151be }
+@media(max-width:800px){
+ .guide .identity,#reset span,.directory b { display:none }
+ .guide header,.guide nav { gap:.8rem }
+ .guide header,.guide footer { padding:1rem 4% }
+ .guide footer { flex-wrap:wrap; font-size:.85rem; gap:.65rem }
+ .guide footer small { order:3; width:100%; font-size:.75rem }
+ .guide header button,.guide summary { font-size:.9rem }
+ .directory { padding:.5rem .75rem }
+ #ask textarea { font-size:1.05rem }
+ #ask button { width:44px; height:44px }
+ #reset { font-size:1.4rem }
+}
+@media(max-width:520px){
+ .engaged header { flex-wrap:wrap }
+ .engaged nav { gap:.6rem }
+ .engaged .logo { width:84px }
+ .engaged .directory { padding:.4rem; border:none }
+}
+.guide .locales { z-index:10 }
+.guide #dialogue { scroll-margin-top:1rem }
+.guide .status::before { content:""; display:inline-block; width:.68em; height:.68em; margin-right:.6rem; border-radius:50%; background:currentColor; animation:pulse .85s alternate infinite }
+@keyframes pulse { to { opacity:.28; transform:scale(.6) } }
+.guide :focus-visible { outline-offset:3px }
+@media(max-width:410px) {
+ .engaged header { justify-content:center; gap:.35rem }
+ .engaged nav { width:100%; justify-content:space-between }
+ .engaged .logo { width:96px }
+}
+.verified a { display:block; padding:.6rem 0; text-decoration:underline }
+.verified summary:hover { text-decoration:underline }
+.glyph { width:1.5em; height:1.5em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.extras { margin-top:.8rem; display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1.3rem; font-size:.94rem; justify-content:inherit }
+.guide .extras .follow,.guide .extras .verified { margin:0; font-size:inherit; font-weight:450 }
+.extras .follow:hover,.extras summary:hover { text-decoration:underline }
+.extras summary { padding:.5rem 0 }
+.deep summary::after { content:'  +'; font-weight:600 }
+.deep[open] summary::after { content:'  −' }
+.extras details[open] { width:100%; text-align:left }
+.extras .answer { font-size:1.05rem }
+.extras .visitor { border-left:2px solid; padding-left:.7rem }
+.guide [data-ask] { overflow-wrap:anywhere }
+.faces { display:flex; flex-wrap:wrap; justify-content:center; padding-block:.75rem }
+.faces img { border-radius:100%; width:clamp(34px,5vw,66px); height:auto; aspect-ratio:1; object-fit:cover; margin-left:-7px; border:2px solid #fefaf2; background:#fff }
+@media(max-width:680px){
+ .extras { gap:.2rem .85rem; font-size:.87rem }
+}
+.guide .extras details { max-width:100% }
+@media(max-width:700px) {
+ .guide.engaged:not(.folio) .composer,.guide.circuit.engaged #ask { position:sticky; bottom:8px; z-index:2 }
+ .guide.halo.engaged #ask { background:var(--usable-ink) }
+ .guide.circuit.engaged #ask { box-shadow:0 4px #72904e,0 0 0 4px #09251f }
+}

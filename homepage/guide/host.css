@@ -1,0 +1,55 @@
+.host { transform-origin:top left; position:relative; flex:none; pointer-events:none; isolation:isolate }
+.friend img,.friend svg { display:block; width:100%; height:auto }
+.friend { position:relative; animation:drift 5.6s ease-in-out infinite }
+@keyframes drift { 0%,100% { transform:translateY(1%) rotate(-1deg) } 50% { transform:translateY(-4%) rotate(1.5deg) } }
+.host .eyes { transform-box:fill-box; transform-origin:center; animation:blink 6.7s infinite }
+@keyframes blink { 0%,45%,48%,100% { transform:scaleY(1) } 46.4% { transform:scaleY(.06) } }
+.guide .motion { font:600 .85rem/1 Outfit; width:36px; flex:none; position:relative }
+.motion::before { position:absolute; content:''; inset:5px 1px; border-radius:50%; border:1px solid; opacity:.4 }
+.hello { display:block; font-size:1rem; font-weight:500; margin-bottom:.65rem }
+.guide .intro p { max-width:46ch; text-wrap:balance; line-height:1.45 }
+.halo .intro p,.circuit .intro p { margin-inline:auto }
+.halo.guide .host { width:min(42vh,76vw,430px); aspect-ratio:1.52; display:grid; place-items:center; margin-bottom:1.7rem; background:radial-gradient(ellipse,#347cbfb0,transparent 69%) }
+.host canvas { width:165%; height:auto; position:absolute; left:-32.5%; top:50%; transform:translateY(-50%); mix-blend-mode:screen }
+.halo .friend { width:64%; left:5%; filter:drop-shadow(0 8px 30px #347cbf94) }
+.halo.guide main { overflow:clip; padding-top:1rem; padding-bottom:5vh }
+.halo.guide .intro p { font-size:clamp(1.08rem,1.48vw,1.4rem); margin-top:.85rem }
+.halo .hello { color:var(--usable-amber) }
+.halo.guide h1 { font-size:clamp(2.75rem,5.3vw,6rem) }
+.halo.guide .starters { margin-top:1.3rem }
+.halo.guide .starters button { background:#06182bd6 }
+.halo.guide .starters img { display:none }
+.folio .host { width:96px; padding:7px; border:2px solid; border-radius:50%; background:#fcaf2a; box-shadow:3px 3px 0; margin-bottom:1.4rem; rotate:-8deg }
+.folio.guide h1 { font-size:clamp(3rem,5.8vw,6rem) }
+.folio .hello { color:#20568d }
+.circuit.guide:not(.engaged) .world { width:min(95%,1000px,104vh); order:3; margin-top:1rem }
+.circuit.guide:not(.engaged) .control { margin-top:.75rem }
+.circuit .host { width:clamp(100px,16vh,160px); margin-left:2rem }
+.circuit .host::before { content:''; position:absolute; inset:80% 0 -2%; border-radius:50%; background:radial-gradient(#05232bd9,#71cc9a47,transparent 70%) }
+.circuit .hello { color:#fcaf2a }
+.circuit.guide h1 { margin-bottom:.65rem }
+.circuit .intro p { margin-bottom:1.4rem; font-size:1.1rem }
+.guide.paused *,.guide.paused *::before,.guide.paused *::after { animation:none!important; transition:none!important }
+#announce { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden }
+@media(max-width:700px){
+ .guide:not(.engaged) nav { gap:.4rem }
+ .halo.guide .host { width:min(30vh,78vw); margin-bottom:1.25rem }
+ .guide .intro p { max-width:35ch }
+ .folio .host { width:72px }
+ .circuit.guide:not(.engaged) .world { width:min(100%,420px); margin-top:2rem }
+
+}
+@media(prefers-reduced-motion:reduce){ .motion { display:none } }
+.friend:has(img)::after { content:''; position:absolute; inset:33.10345% auto auto 0; width:39.95006%; height:22.06897%; background:url(blink.webp) center/100% 100%; clip-path:inset(50% 0 50%); animation:lids 6.3s infinite }
+@keyframes lids {
+  0%,44%,48%,100% { clip-path:inset(0 0 100%) }
+  45.3%,46.5% { clip-path:inset(0) }
+}
+.halo.guide:not(.engaged) main { padding-bottom:3vh }
+.halo.guide:not(.engaged) .host { margin-bottom:1.25rem }
+@media(max-width:420px){
+ .guide:not(.engaged) header { gap:.35rem }
+ .guide:not(.engaged) .logo { width:87px }
+ .guide:not(.engaged) .directory { padding-inline:.45rem; font-size:.81rem }
+ .guide:not(.engaged) nav { gap:.25rem }
+}

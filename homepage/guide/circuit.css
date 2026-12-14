@@ -1,0 +1,102 @@
+@import url(guide.css);
+body { background:#06182b; color:#fbfaf7 }
+.circuit { background:radial-gradient(ellipse at 50% 30%,#174c7c,transparent 69%),#06182b; isolation:isolate; position:relative }
+.circuit::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:repeating-linear-gradient(26.565deg,#87b9e918 0 1px,transparent 1px 42px),repeating-linear-gradient(-26.565deg,#87b9e918 0 1px,transparent 1px 42px); mask-image:linear-gradient(transparent,#000 22%,#000 63%,transparent 95%) }
+.circuit header,.circuit footer { background:#06182b; border-block:1px solid #a6d4ff29; padding-block:1rem }
+.circuit .directory { border-radius:6px; color:#fcaf2a }
+.circuit main { display:flex; flex-direction:column; justify-content:center; align-items:center; padding:2rem 0; flex:1 }
+.world { width:min(98%,1250px,144vh); position:relative; aspect-ratio:2.65; isolation:isolate }
+.track { position:absolute; inset:0; width:100%; height:100%; overflow:visible; clip-path:inset(0) }
+.stream { animation:traffic 2s linear infinite }
+@keyframes traffic { to { stroke-dashoffset:-85 } }
+.station { width:30%; position:absolute; display:grid; justify-items:center; top:21%; transition:filter .4s }
+.station:nth-of-type(1) { left:2.5%; --tone:#fcaf2a }
+.station:nth-of-type(2) { left:35%; top:-5%; --tone:#90ccff }
+.station:nth-of-type(3) { right:2.5%; --tone:#fbfaf7 }
+.station svg { width:94%; filter:drop-shadow(0 20px 14px #00191380); transition:transform .38s }
+.station:hover svg,.station:focus-visible svg { transform:translateY(-12px) }
+.station span { background:#0a2440; border:1px solid var(--tone); color:var(--tone); padding:.48rem 1rem; border-radius:5px; display:flex; align-items:center; gap:.6rem; font-weight:500; z-index:1 }
+.station b { font:500 .78rem ui-monospace,monospace; opacity:.83 }
+.antenna { animation:float 3s ease-in-out alternate infinite }
+@keyframes float { to { translate:0 -9px } }
+.control { width:min(92%,800px); text-align:center; position:relative; margin-top:1rem }
+.circuit h1 { font-size:clamp(2.25rem,3.7vw,4rem); font-weight:450; letter-spacing:-.055em; text-wrap:balance; line-height:1.06; margin-bottom:1.5rem }
+.circuit #ask { background:#fcaf2a; border-radius:12px; padding:.75rem .85rem .75rem 1.6rem; color:#06182b; box-shadow:0 6px #ad6513,0 14px 30px #0b171b66 }
+.circuit #ask button { border-radius:7px; color:#fcaf2a; background:#06182b }
+.circuit.engaged .intro { display:none }
+@media(max-width:930px){
+ .station span { font-size:.88rem; padding:.4rem .75rem }
+ .station b { display:none }
+}
+@media(max-width:690px){
+ .circuit main { padding:1.3rem 0 2rem }
+ .circuit .world,.circuit.engaged .world { width:min(100%,490px); aspect-ratio:1.18 }
+ .circuit .station,.circuit.engaged .station { width:49%; top:39% }
+ .circuit .station:first-of-type { left:0 }
+ .circuit .station:last-of-type { right:0 }
+ .circuit .station:nth-of-type(2),.circuit.engaged .station:nth-of-type(2) { left:25.5%; top:-5%; z-index:1 }
+ .station span { padding:.4rem .55rem; font-size:.82rem }
+ .station svg { width:86% }
+ .control { margin-top:2rem }
+ .circuit h1 { font-size:2.2rem; margin-bottom:1.3rem }
+ .circuit #ask { padding:.66rem .75rem .66rem 1.1rem }
+ .track { top:6% }
+}
+.circuit.engaged main { padding:1rem 0 1.5rem }
+.circuit.engaged .control { margin-top:0; width:min(94%,1140px) }
+.circuit.engaged .world { display:none }
+.circuit.waiting .world { display:block; width:min(94%,640px); margin:1.5rem auto }
+.circuit.waiting .station { pointer-events:none; animation:ping 2s ease infinite alternate }
+.circuit.waiting .station:nth-child(3) { animation-delay:.4s }
+.circuit.waiting .station:nth-child(4) { animation-delay:.8s }
+.circuit.waiting .station span { visibility:hidden }
+@keyframes ping { to { transform:translateY(-12px); filter:drop-shadow(0 0 19px #89f1cf99) } }
+.circuit.engaged #ask { width:min(98%,770px); margin:1.25rem auto .4rem }
+.circuit .extras { justify-content:center; margin:.6rem auto; max-width:820px }
+.circuit .extras .follow,.circuit #dialogue>a { color:#fcaf2a }
+.circuit .extras details[open] { padding:.6rem 1rem; background:#06182b; border-radius:.7rem }
+.route { --light:#fcaf2a; margin:1rem auto; width:100% }
+.stops { width:min(100%,calc(var(--count) * 345px)); margin:auto; display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); position:relative }
+.stops::before { content:''; height:9px; position:absolute; top:57%; inset-inline:calc(50% / var(--count)); background:repeating-linear-gradient(90deg,#0a2440 0 10px,#fcaf2a 10px 18px); border-block:2px solid #347cbf; animation:travel 1s linear infinite }
+.stops::after { content:''; position:absolute; top:calc(57% - 6px); height:22px; width:22px; background:#f3fdba; border-radius:50%; left:var(--offset); transform:translateX(-50%); transition:left .7s ease-in-out; box-shadow:0 0 20px 7px #fcaf2a; pointer-events:none }
+@keyframes travel { to { background-position:36px } }
+.stop { display:flex; align-items:center; flex-direction:column; min-width:0; position:relative; z-index:1; animation:arrive-stop .5s calc(var(--n)*.12s) both; --ink:#fcaf2a }
+.stop[data-product="1"] { --ink:#8bf4ff }
+.stop[data-product="2"] { --ink:#ffb191 }
+.stop>svg { width:min(85%,26vh); height:auto; filter:saturate(.65) brightness(.78); transition:transform .45s,filter .45s; transform:scale(.85); transform-origin:center 65% }
+.stop[aria-pressed=true]>svg,.stop:hover>svg { filter:drop-shadow(0 6px 20px #347cbf52); transform:scale(1) }
+.stop .marker { background:#0a2440; color:var(--ink); display:grid; place-items:center; border:1px solid; border-radius:50%; width:38px; height:38px; position:relative; z-index:1; margin-bottom:-.6rem; transition:translate .35s }
+.stop[aria-pressed=true] .marker { background:var(--ink); color:#092a24; translate:0 -5px }
+.stop .sign { display:flex; align-items:baseline; justify-content:center; gap:.6rem; min-height:42px; max-width:97%; padding:.5rem 1rem; font-size:1.02rem; border-radius:6px; background:#06182b; color:var(--ink); border:1px solid; transition:background .3s }
+.stop .sign b,.distance { font:500 .83rem ui-monospace,monospace }
+.stop[aria-pressed=true] .sign { color:#0a2b25; background:var(--ink); font-weight:550 }
+@keyframes arrive-stop { from { opacity:0; transform:translateY(-22px) } }
+.progress { background:#82af9c50; width:min(100%,780px); height:3px; margin:1rem auto 0 }
+.progress::before { content:''; display:block; height:100%; width:var(--distance); transition:width .65s; background:var(--light) }
+.stage { width:min(100%,780px); margin:auto; padding:1rem 1.35rem; background:#06182be6; display:flex; align-items:center; gap:1.25rem; text-align:left; justify-content:space-between }
+.step-content { animation:in .3s ease-out }
+.step-content h3 { font-size:1.23rem; letter-spacing:-.015em; font-weight:520; margin-bottom:.23rem }
+.step-content p { color:#c9e1d5; line-height:1.35 }
+.destinations { flex:none; display:flex; flex-direction:column; align-items:flex-start; gap:.65rem; font-weight:500 }
+.destinations button { margin:0; font-size:1rem; color:var(--light) }
+.destinations a span { margin-left:.4rem }
+.transport { display:flex; align-items:center; justify-content:center; gap:.8rem; background:#06182be6; width:min(100%,780px); margin:auto; padding:0 1rem .8rem }
+.transport button { border:1px solid #a2baa199; color:#ffce78; border-radius:7px; padding:.45rem .85rem; min-height:40px }
+.transport button:hover,.transport button[aria-pressed=true] { background:#fcaf2a; color:#06182b }
+.playing .progress::before { box-shadow:0 0 9px #fcaf2a }
+@media(max-width:700px) {
+ .stops { gap:0 }
+ .stop>svg { width:100% }
+ .stop .marker { width:29px; height:29px; margin-bottom:.2rem }
+ .stop .marker svg { width:18px }
+ .stop .sign { padding:.4rem .25rem; font-size:.84rem; line-height:1.12; align-items:center }
+ .stop .sign b { display:none }
+ .stage { flex-direction:column; gap:.65rem; padding:1rem; align-items:stretch }
+ .destinations { flex-direction:row; justify-content:space-between; flex-wrap:wrap }
+ .transport { padding:.2rem .5rem .8rem; gap:.4rem }
+ .transport button { padding:.45rem .65rem; font-size:.9rem }
+ .step-content h3 { font-size:1.08rem }
+ .circuit.engaged .control { width:92% }
+ .circuit.engaged .world { width:min(87%,380px) }
+ .circuit .extras { font-size:.9rem }
+}

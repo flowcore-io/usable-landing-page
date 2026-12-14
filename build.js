@@ -166,6 +166,7 @@ function build() {
   const campaignCacheVersion = versionScriptLinks(fs.readFileSync(path.join(__dirname, 'scripts/campaign-attribution.js')), '/scripts/campaign-attribution.js');
   const output = buildPublicOutput();
   buildFlowcore(output);
+  require('./homepage/guide/build.cjs').publish(output, file => fs.readFileSync(path.join(output, file), 'utf8'));
 
   const minifiedSize = Buffer.byteLength(minified, 'utf8');
   const savings = originalSize - minifiedSize;

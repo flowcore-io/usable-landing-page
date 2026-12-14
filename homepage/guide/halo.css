@@ -1,0 +1,37 @@
+@import url(guide.css);
+body { background:var(--usable-ink) }
+.halo.guide { color:var(--usable-paper); background:linear-gradient(#06182b00,#06182b0a 53%,#06182b70 78%,#06182b55),url(light.webp) center bottom/cover fixed }
+.halo main { text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; padding:2vh 1rem 7vh }
+.halo h1 { font-size:clamp(2.5rem,4.7vw,5.7rem); letter-spacing:-.055em; line-height:1.04; font-weight:450; text-wrap:balance }
+.halo .intro p { font-size:clamp(1.07rem,1.5vw,1.4rem); color:#e7f3ff; margin-top:1rem }
+.halo .composer { margin-top:clamp(1.5rem,4vh,3rem); width:min(100%,790px) }
+.halo #ask { padding:13px 15px 13px 28px; border-radius:2.8rem; background:#06182bec; border:1px solid #c8e1f8bd; box-shadow:0 0 0 6px #347cbf59,0 18px 60px #06182b66; backdrop-filter:blur(20px) }
+.halo #ask button { background:var(--usable-amber); color:var(--usable-ink) }
+.halo .starters { justify-content:center; margin-top:1.75rem }
+.halo .starters button { background:#06182bcc; padding:.7rem 1rem; border:1px solid #fbfaf766; border-radius:40px }
+.halo .starters button:hover { background:var(--usable-secondary) }
+.halo.engaged .intro,.halo.engaged .starters { display:none }
+.halo .follow:hover { text-decoration:underline }
+@media(max-width:680px){
+ .halo main { padding:1rem 1.25rem 2rem }
+ .halo .starters { margin-top:1.5rem; gap:.5rem }
+ .halo .starters button { font-size:.88rem; padding:.5rem .9rem }
+ .halo #ask { padding:10px 10px 10px 20px }
+ .halo .intro p { max-width:31ch; margin-inline:auto }
+}
+.halo #dialogue { width:min(940px,100%); text-align:center }
+.halo.engaged main { padding-block:1.2rem }
+.halo.engaged .composer { margin-top:1.2rem }
+.halo.engaged .intro { display:none }
+.halo .lead { color:#e7f2ff }
+.halo .extras { justify-content:center; margin:.5rem auto 0; padding:.45rem 1.15rem; width:fit-content; max-width:100%; border-radius:19px; background:#06182bda }
+.halo .extras:has(details[open]) { padding:1rem 1.4rem }
+.halo .extras .follow { color:#e3f1ff }
+.halo .directory b,.halo .main-site span { color:var(--usable-amber) }
+.halo.guide .starters button:hover { background:var(--usable-secondary); border-color:var(--usable-amber) }
+.halo.guide .experience { background:#06182b85; border-color:#fbfaf76b }
+.halo.guide .experience [aria-pressed=true] { background:var(--usable-paper); color:var(--usable-ink) }
+.halo .lookup-note { color:var(--usable-paper); opacity:1; text-shadow:0 1px 4px var(--usable-ink),0 0 14px var(--usable-ink) }
+.halo-intro .match-actions button:not(:first-child) { background:#06182baa }
+.halo-intro .match-label { color:var(--usable-amber) }
+.halo-intro .match-reason { text-shadow:0 1px 4px #06182b }

@@ -1,0 +1,112 @@
+dialog.reception { background:transparent; width:100vw; height:100dvh; max-height:none; max-width:none; padding:0; margin:0; color:white; overflow:hidden; isolation:isolate; --curve:cubic-bezier(.2,.7,.2,1); --light:var(--usable-amber); --veil:radial-gradient(ellipse at 46% 47%,#347cbf88,transparent 60%),linear-gradient(#06182b88,#0a244052),url(light.webp) center bottom/cover; animation:raise .4s var(--curve) backwards }
+.reception[open] { display:grid; place-items:center }
+.reception::backdrop { background:transparent; backdrop-filter:none }
+.reception::before { content:''; z-index:-1; position:absolute; inset:0; background:var(--veil) }
+.reception.folio-intro { --veil:radial-gradient(circle at 50% 45%,#fbfaf7,#f9e6bc); color:#06182b; --light:#347cbf }
+.reception.circuit-intro { --veil:radial-gradient(ellipse at 50% 45%,#174c7c,#06182b 75%); --light:#fcaf2a }
+.arrival { position:relative; width:min(92%,1100px); height:min(72dvh,660px); display:grid; place-items:center; align-content:center; gap:2.2rem }
+.presenter { position:relative; width:clamp(160px,29vmin,310px); transform-origin:center; z-index:1; filter:drop-shadow(0 20px 40px #00082a47) }
+.presenter .friend { width:100%; animation:curious 4.2s ease-in-out infinite }
+.presenter::before,.presenter::after { content:''; inset:-40% -55%; border-radius:50%; border:1px solid currentColor; opacity:.3; position:absolute; animation:revolve 9s linear infinite; z-index:-1 }
+.presenter::after { animation-delay:-3.5s; opacity:.5 }
+.folio-intro .presenter .friend { background:#fcaf2a; border-radius:50%; border:3px solid; box-shadow:6px 7px 0; padding:10% }
+.arrival-line { font-size:clamp(1.35rem,3vw,2.6rem); font-weight:460; letter-spacing:-.035em; text-align:center; text-wrap:balance; position:relative; z-index:1 }
+.arrival-line::after { content:''; display:block; height:2px; background:linear-gradient(to right,transparent,var(--light),transparent); margin:1.2rem auto; animation:glint 2.1s ease-in-out infinite }
+.curtain-controls { display:flex; justify-content:center; position:absolute; bottom:max(6vh,36px); gap:1.5rem; align-items:center }
+.curtain-controls button { border:1px solid #ccc8; border-radius:50px; padding:.65rem 1.15rem; font-size:1rem; background:#12193342 }
+.folio-intro .curtain-controls button { background:#fff9ed; border-color:currentColor }
+.arrival-title { position:absolute; top:50%; left:10%; transform:translateY(-50%); opacity:0; font-size:clamp(1.8rem,4.4vw,4.5rem); font-weight:420; letter-spacing:-.04em; line-height:1.02 }
+.arrival-title b { display:block; font-size:2.1em; letter-spacing:-.055em; font-weight:610 }
+.flipper { position:absolute; left:12%; top:62%; width:26%; height:18%; background:radial-gradient(ellipse at 29% 26%,#fffdf9 12%,#dadcde 48%,#98aebc 85%); border-radius:55% 40% 42% 55%; transform:scale(.1); transform-origin:right center; opacity:0 }
+.ribbon { position:absolute; width:72%; left:9%; top:65%; pointer-events:none; height:1px }
+.ribbon i { width:6px; height:6px; border-radius:50%; position:absolute; right:calc(var(--i)*2.8%); background:var(--light); opacity:0; box-shadow:0 0 12px 2px var(--light) }
+.ribbon i:nth-child(3n) { width:10px; height:10px; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%) }
+.offering .ribbon i { animation:spark .98s var(--curve) calc(.42s + var(--i)*.021s) both }
+.offering .arrival-line { animation:withdraw .25s both }
+.offering .presenter { animation:offer 1.1s var(--curve) both }
+.offering .presenter::before,.offering .presenter::after { opacity:0; transition:opacity .4s }
+.offering .flipper { animation:invite 1.8s var(--curve) .35s both }
+.offering .arrival-title { animation:salute .86s var(--curve) .46s both }
+.offering .arrival-title b { animation:salute .94s var(--curve) .77s both }
+.reception.offering { animation:unveil .88s var(--curve) 2.05s forwards }
+@keyframes glint { 0%,100% { transform:scaleX(.2); opacity:.4 } 50% { transform:scaleX(1) } }
+@keyframes revolve { from { transform:rotate(0deg) scaleY(.34) } to { transform:rotate(360deg) scaleY(.34) } }
+@keyframes spark { 0% { transform:translateY(0) scale(.1); opacity:0 } 22% { opacity:1 } 100% { transform:translateY(var(--rise)) scale(.7); opacity:0 } }
+@keyframes offer { 0% { transform:none } 33% { transform:translate(30%,-6%) rotate(7deg) } 100% { transform:translate(min(19vw,218px),11%) rotate(-6deg) } }
+@keyframes invite { 0%,100% { opacity:0; transform:rotate(-72deg) scale(.3) } 25%,73% { opacity:1; transform:rotate(23deg) scale(1.6,1.07) } 57% { opacity:1; transform:rotate(9deg) scale(1.85,1.15) } }
+@keyframes salute { from { opacity:0; translate:36px 10px; clip-path:inset(0 0 0 100%) } to { opacity:1; translate:none; clip-path:inset(-12%) } }
+@keyframes withdraw { to { opacity:0; transform:translateY(12px) } }
+@keyframes raise { from { opacity:0 } }
+@keyframes unveil { from { opacity:1; clip-path:inset(0) } to { opacity:.15; clip-path:inset(0 0 100%) } }
+@media(max-width:660px) {
+ .arrival-title { text-align:center; left:0; width:100%; top:73%; font-size:clamp(1.9rem,8.2vw,3rem) }
+ .arrival-title b { font-size:1.7em }
+ .arrival { height:68dvh }
+ .presenter { width:min(43vw,26dvh) }
+ .offering .presenter { animation-name:small-offer }
+ .ribbon { top:54% }
+ @keyframes small-offer { 38% { transform:translate(12%,-17%) rotate(8deg) } to { transform:translate(18%,-19%) rotate(-6deg) } }
+}
+@media(max-height:530px){.presenter{width:27vh}.arrival-title{font-size:2rem}.arrival { gap:.45rem }.curtain-controls { bottom:10px }}
+.presenter .friend { z-index:1 }
+.reception:not(.folio-intro) .presenter .friend { clip-path:polygon(0 0,100% 0,100% 100%,27% 100%,31% 87%,28% 74%,12% 67%,0 66%) }
+.reception:not(.folio-intro) .flipper { z-index:0; opacity:1; left:0; top:65%; width:31%; height:19%; transform:rotate(-56deg); border-radius:60% 0 0 65% / 47% 0 0 52%; transform-origin:90% 50%; background:radial-gradient(ellipse at 27% 36%,#fffefa,#e0e3e3 48%,#95a7b7 86%) }
+.reception.offering:not(.folio-intro) .flipper { animation:extend-fin 2.3s var(--curve) .18s both }
+.folio-intro .flipper { display:none }
+.offering .friend::after { animation:none; clip-path:inset(0 0 100%) }
+@keyframes extend-fin {
+ 0%,100% { transform:rotate(-56deg) }
+ 28% { transform:rotate(1deg) scaleX(1.58) }
+ 51%,75% { transform:rotate(7deg) scaleX(1.48) }
+}
+
+/* The decision is interactive even when the visitor skips animated welcomes. */
+dialog.reception.matching {
+  display:flex; flex-direction:column; align-items:center; overflow:auto;
+  padding:4.75rem 1.15rem 1.5rem; background:var(--veil);
+}
+.reception.matching::before,.matching .arrival-line,.matching .arrival-title,
+.matching .ribbon,.matching .curtain-controls button+button,.matching.finding #ask { display:none }
+.matching .arrival {
+  flex:none; height:auto; width:min(100%,42rem); margin-block:auto; gap:0;
+  grid-template-columns:minmax(0,1fr);
+}
+.matching .presenter { width:clamp(92px,23vmin,205px); margin:0 0 clamp(1rem,3.6dvh,2rem); pointer-events:none }
+.matching .presenter::before,.matching .presenter::after { opacity:.15; inset:-13% -30% }
+.matching .curtain-controls { top:1rem; left:4%; bottom:auto }
+.matching .curtain-controls button { border:0; background:none; padding:.6rem; font-size:.94rem }
+.matching .match-choice { position:relative; z-index:2; width:100% }
+.matching .match-label { font-size:clamp(1.1rem,2.4vw,1.55rem); font-weight:500; letter-spacing:-.02em }
+.matching .match-name { font-size:clamp(2.1rem,5vw,3.85rem); font-weight:570; text-wrap:balance }
+.matching .match-reason { max-width:48ch; margin:1.1rem auto 1.35rem }
+.matching .match-actions button { font-weight:500; padding-inline:1.25rem }
+.matching .match-actions button:first-child { background:var(--usable-amber); color:var(--usable-ink) }
+.matching:is(.briefing-intro,.folio-intro) .match-actions button:first-child { background:var(--usable-secondary); color:white }
+.matching .match-actions button:focus-visible { outline-offset:4px }
+.matching #ask {
+  color:var(--usable-secondary); background:white; border-radius:1.2rem; border:1px solid #9dbfe0;
+  box-shadow:0 12px 30px #12385f13; width:min(100%,28rem); padding:.45rem .5rem .45rem 1.1rem; margin-top:1.45rem;
+}
+.matching #ask textarea { font-size:1.02rem }
+.matching #ask button { width:44px; height:44px; background:var(--usable-link); color:white; border-radius:.85rem }
+.matching #ask button span { display:none }
+.matching #ask button svg { width:22px }
+.reception.paused,.reception.paused *,.reception.paused *::before,.reception.paused *::after { animation:none!important; transition:none!important }
+@media(max-width:540px), (max-height:650px){
+  dialog.reception.matching { padding:4.25rem 1rem 1.25rem }
+  .matching .presenter { width:min(36vw,19dvh); margin-bottom:1.25rem }
+  .matching .match-actions button { padding:.62rem .8rem }
+  .matching .match-reason { margin-block:.85rem 1rem; font-size:.97rem }
+  .matching .main-site { font-size:.9rem }
+  .matching #ask { margin-top:1.2rem }
+}
+@media(max-height:450px) and (min-width:640px){
+  .matching .arrival { grid-template-columns:23% 77%; width:min(100%,56rem) }
+  .matching .presenter { grid-row:span 2; width:88%; margin:0 }
+  .matching .match-name { font-size:2rem; margin:.15rem }
+  .matching .match-reason { margin:.4rem auto }
+  .matching #ask { margin-top:.65rem }
+}
+
+.folio-intro .match-choice .match-name { font-family:Georgia,serif; font-weight:400 }
+:is(.folio-intro,.circuit-intro) .match-actions button { border-radius:.55rem }
