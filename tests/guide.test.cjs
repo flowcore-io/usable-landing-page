@@ -330,6 +330,55 @@ test('account plans and co-founders use reviewed values in all locales',()=>{
 
 const words=require('../homepage/guide/word-list.cjs');
 const wordFragment=content=>({workspaceId:words.workspace,id:words.fragmentId,status:'active',content});
+test('each Faroese list refresh exchanges the reader credential once at the pinned issuer',async t=>{
+  const raw=JSON.stringify({client_id:'test-reader',client_secret:'test & value'});
+  let now=0,exchanges=0,reads=0;
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    assert.equal(init.redirect,'error');
+    if(init.method==='POST'){
+      assert.equal(url,'https://auth.flowcore.io/realms/memory-mesh/protocol/openid-connect/token');
+      assert.deepEqual(Object.fromEntries(init.body),{grant_type:'client_credentials',...JSON.parse(raw)});
+      return Response.json({token_type:'Bearer',access_token:'test-'+(++exchanges)});
+    }
+    assert.equal(url,'https://usable.dev/api/memory-fragments/'+words.fragmentId);
+    assert.equal(init.headers.Authorization,'Bearer test-'+(++reads));
+    assert.equal(init.body,undefined);
+    return Response.json({fragment:wordFragment(reads===1?'- skeivt → rætt':'- skeivt → annað')});
+  });
+  const load=words.loader(()=>words.readFragment(raw),()=>now);
+  await load('en');
+  await load('da');
+  assert.equal(exchanges,0);
+  const [a,b]=await Promise.all([load('fo'),load('fo')]);
+  assert.equal(a,b);
+  assert.equal(a.correct('skeivt'),'rætt');
+  now=300000;
+  assert.equal((await load('fo')).correct('skeivt'),'annað');
+  assert.deepEqual([exchanges,reads],[2,2]);
+});
+test('a failed reader exchange never forwards credentials or accepts a stale token',async t=>{
+  const raw=JSON.stringify({client_id:'test-reader',client_secret:'fixture',access_token:'stale'});
+  let attempts=0;
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    assert.equal(init.method,'POST');
+    assert.equal(init.redirect,'error');
+    return ++attempts===1?new Response(null,{status:401}):Response.json({token_type:'Bearer'});
+  });
+  await assert.rejects(words.readFragment(raw),/Word list authorization failed/);
+  await assert.rejects(words.readFragment(raw),/Word list authorization failed/);
+  await assert.rejects(words.readFragment('{"client_id":"incomplete"}'),/Missing read credential/);
+  assert.equal(attempts,2);
+});
+test('existing bearer readers still fetch the pinned list without a token exchange',async t=>{
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    assert.equal(url,'https://usable.dev/api/memory-fragments/'+words.fragmentId);
+    assert.equal(init.headers.Authorization,'Bearer fixture');
+    return Response.json({fragment:wordFragment('- skeivt → rætt')});
+  });
+  for(const raw of ['fixture','{"access_token":"fixture"}']){
+    assert.equal((await words.readFragment(raw)).id,words.fragmentId);
+  }
+});
 test('the pinned Faroese list refreshes after five minutes, shares reads and survives an outage',async t=>{
   let now=0,reads=0,fragment=wordFragment('- skeivt → rætt');
   const load=words.loader(async()=>{reads++;return fragment},()=>now);

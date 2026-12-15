@@ -42,9 +42,31 @@ async function fetchFragment(file){
   return readFragment(raw);
 }
 
+// The list cache already coalesces refreshes. Obtain a fresh short-lived
+// token on each refresh, and never let credential data choose a destination.
+async function readerToken(raw){
+  if(!raw.startsWith('{'))return raw;
+  const credential=JSON.parse(raw);
+  if(!('client_id' in credential || 'client_secret' in credential))return credential.access_token;
+  const {client_id,client_secret}=credential;
+  if(![client_id,client_secret].every(value=>typeof value==='string' && value.trim())){
+    throw Error('Missing read credential');
+  }
+  const response=await fetch('https://auth.flowcore.io/realms/memory-mesh/protocol/openid-connect/token',{
+    method:'POST',redirect:'error',signal:AbortSignal.timeout(3000),
+    body:new URLSearchParams({grant_type:'client_credentials',client_id,client_secret})
+  });
+  if(!response.ok)throw Error('Word list authorization failed');
+  const {token_type,access_token}=await response.json();
+  if(!/^bearer$/i.test(token_type)||typeof access_token!=='string'||!access_token.trim()){
+    throw Error('Word list authorization failed');
+  }
+  return access_token;
+}
+
 async function readFragment(raw){
-  const token=raw.startsWith('{')?JSON.parse(raw).access_token:raw;
-  if(!token)throw Error('Missing read credential');
+  const token=await readerToken(raw);
+  if(typeof token!=='string'||!token.trim())throw Error('Missing read credential');
   const response=await fetch('https://usable.dev/api/memory-fragments/'+fragmentId,{
     redirect:'error',signal:AbortSignal.timeout(3000),headers:{Authorization:'Bearer '+token}
   });
