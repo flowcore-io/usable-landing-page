@@ -28,8 +28,8 @@
       <h2>What changed between the booking and the bill?</h2>
     </div>
     <div id="use-cases">
-      <p>The customer has one seat, but the invoice shows three. Replay the booking up to the moment the invoice was issued. You can see whether the cancellation arrived before or after billing.</p>
-      <p id="solutions">To fix the report, write a transformer that counts cancellations. Run it over past events into a separate table, check the totals, then keep it up to date with new events.</p>
+      <p>The invoice shows three seats. The customer now has one. If the invoice identifies the booking version used for billing, replay up to that version to see whether the cancellation came later.</p>
+      <p id="solutions">One cancellation can release two seats. To fix the report, count the seats released by each cancellation. Run the transformer over past events into a separate table, check the totals, then keep it up to date with new events.</p>
       <details class="fc-examples">
         <summary>More ways to use the same events</summary>
         <ul>

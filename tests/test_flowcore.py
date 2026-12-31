@@ -19,6 +19,9 @@ class FlowcoreTests(unittest.TestCase):
         for term in ['TypeScript', '09:24 UTC', 'PostgreSQL', 'without an account']:
             self.assertIn(term, section)
         self.assertIn(guide, (DIST / 'llms.txt').read_text())
+        self.assertIn('booking version used for billing', overview)
+        self.assertIn('seats released', overview)
+        self.assertNotIn('transformer that counts cancellations', overview)
 
     def test_entry_points(self):
         for home in ['index.html', 'fo/index.html', 'da/index.html']:
