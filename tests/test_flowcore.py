@@ -9,6 +9,17 @@ DIST = ROOT / 'dist'
 
 
 class FlowcoreTests(unittest.TestCase):
+    def test_booking_replay_is_visible_without_javascript(self):
+        overview = (DIST / 'flowcore.html').read_text()
+        guide = 'https://docs.flowcore.io/guides/flowcore-pathways/booking-replay/'
+        example = 'https://github.com/flowcore-io/flowcore-pathways/tree/main/examples/booking-replay'
+        section = overview.split('id="getting-started"', 1)[1].split('</section>', 1)[0]
+        for link in [guide, example, 'https://docs.flowcore.io/guides/5-minute-tutorial/5-min-tutorial/']:
+            self.assertIn(f'href="{link}"', section)
+        for term in ['TypeScript', '09:24 UTC', 'PostgreSQL', 'without an account']:
+            self.assertIn(term, section)
+        self.assertIn(guide, (DIST / 'llms.txt').read_text())
+
     def test_entry_points(self):
         for home in ['index.html', 'fo/index.html', 'da/index.html']:
             text = (DIST / home).read_text()
