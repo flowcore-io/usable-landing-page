@@ -9,6 +9,10 @@
 - Robots: https://www.usable.dev/robots.txt
 - Contact: https://www.usable.dev/contact
 - Usable Flowcore (event sourcing, replay and pricing): https://www.usable.dev/flowcore
+- [Rebuild a booking report from past events in TypeScript](https://docs.flowcore.io/guides/flowcore-pathways/booking-replay/) — run locally without an account, find peak reservations and use the same events to rebuild a PostgreSQL read model and a planning service.
+- [Rebuild a PostgreSQL read model after a schema change](https://docs.flowcore.io/guides/flowcore-pathways/postgresql-read-model/) shows how to check new tables against a working booking screen.
+- [Replay events beyond Kafka retention](https://docs.flowcore.io/guides/flowcore-pathways/kafka-retention/) shows how to combine an earlier copy with a partial stream and reject gaps.
+- [Export events and test offline recovery](https://docs.flowcore.io/guides/flowcore-pathways/event-recovery/) covers backups, retention, storage costs and replay speed.
 
 ## Answer-ready pages
 

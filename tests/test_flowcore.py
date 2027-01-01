@@ -9,6 +9,36 @@ DIST = ROOT / 'dist'
 
 
 class FlowcoreTests(unittest.TestCase):
+    def test_replay_guides_are_reachable_from_the_faq_and_text_index(self):
+        page = (DIST / 'flowcore.html').read_text()
+        faq = page.split('id="faq"', 1)[1].split('</section>', 1)[0]
+        index = (DIST / 'llms.txt').read_text()
+        for slug in ['postgresql-read-model', 'kafka-retention', 'event-recovery']:
+            route = f'https://docs.flowcore.io/guides/flowcore-pathways/{slug}/'
+            self.assertIn(f'href="{route}"', faq)
+            self.assertIn(f']({route})', index)
+
+    def test_booking_replay_is_visible_without_javascript(self):
+        overview = (DIST / 'flowcore.html').read_text()
+        guide = 'https://docs.flowcore.io/guides/flowcore-pathways/booking-replay/'
+        example = 'https://github.com/flowcore-io/flowcore-pathways/tree/main/examples/booking-replay'
+        section = overview.split('id="getting-started"', 1)[1].split('</section>', 1)[0]
+        for link in [guide, example, 'https://docs.flowcore.io/guides/5-minute-tutorial/5-min-tutorial/']:
+            self.assertIn(f'href="{link}"', section)
+        for term in ['TypeScript', '09:24 UTC', 'PostgreSQL', 'without an account']:
+            self.assertIn(term, section)
+        index = (DIST / 'llms.txt').read_text()
+        self.assertIn(guide, index)
+        for term in ['14 minutes', 'six or more', 'planning service', 'PostgreSQL']:
+            self.assertIn(term, section)
+        for page in [index, overview]:
+            self.assertIn('same events', page)
+            self.assertNotIn('compare PostgreSQL with', page)
+            self.assertNotIn('compare it with PostgreSQL', page)
+        self.assertIn('booking version used for billing', overview)
+        self.assertIn('seats released', overview)
+        self.assertNotIn('transformer that counts cancellations', overview)
+
     def test_entry_points(self):
         for home in ['index.html', 'fo/index.html', 'da/index.html']:
             text = (DIST / home).read_text()
