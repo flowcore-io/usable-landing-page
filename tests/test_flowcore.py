@@ -9,6 +9,15 @@ DIST = ROOT / 'dist'
 
 
 class FlowcoreTests(unittest.TestCase):
+    def test_replay_guides_are_reachable_from_the_faq_and_text_index(self):
+        page = (DIST / 'flowcore.html').read_text()
+        faq = page.split('id="faq"', 1)[1].split('</section>', 1)[0]
+        index = (DIST / 'llms.txt').read_text()
+        for slug in ['postgresql-read-model', 'kafka-retention', 'event-recovery']:
+            route = f'https://docs.flowcore.io/guides/flowcore-pathways/{slug}/'
+            self.assertIn(f'href="{route}"', faq)
+            self.assertIn(f']({route})', index)
+
     def test_booking_replay_is_visible_without_javascript(self):
         overview = (DIST / 'flowcore.html').read_text()
         guide = 'https://docs.flowcore.io/guides/flowcore-pathways/booking-replay/'

@@ -73,9 +73,22 @@
   <section id="faq" class="container fc-section fc-grid">
     <h2>Common questions</h2>
     <div>
-      <details><summary>Can I keep my current database?</summary><p>Yes. A transformer reads events and writes the results to your database. You can also use a separate transformer to build a search index or update a data warehouse.</p></details>
+      <details>
+        <summary>Can I keep my current database?</summary>
+        <p>Yes. Keep serving the booking screen from PostgreSQL while you use the same events to build a new table. Check the totals and catch up on new bookings before switching readers.</p>
+        <a class="fc-link" href="https://docs.flowcore.io/guides/flowcore-pathways/postgresql-read-model/">Rebuild a PostgreSQL read model after a schema change ↗</a>
+      </details>
       <details><summary>Will a replay resend customer emails?</summary><p>It can if you connect the replay to a live email sender. Test with an isolated destination and disable external actions such as notifications and payments.</p></details>
-      <details><summary>How far back can I replay?</summary><p>You can replay the events you retain. Choose a retention policy that fits your reporting needs and your obligations to customers.</p></details>
+      <details>
+        <summary>How far back can I replay?</summary>
+        <p>You can replay the events you retain. Check the oldest event you can read, who has access and how long an export takes. Keep a verified backup and test it before you need it.</p>
+        <a class="fc-link" href="https://docs.flowcore.io/guides/flowcore-pathways/event-recovery/">Test offline recovery and estimate storage costs ↗</a>
+      </details>
+      <details>
+        <summary>What if we already use Kafka?</summary>
+        <p>If your topic still has the full history, start there. When older changes have expired, you need another copy to recover them. Starting a new service today cannot bring those events back.</p>
+        <a class="fc-link" href="https://docs.flowcore.io/guides/flowcore-pathways/kafka-retention/">Check what you can replay beyond Kafka retention ↗</a>
+      </details>
       <details><summary>Can we run Flowcore ourselves?</summary><p>Yes. The Cluster licence lets you run Flowcore on your own Kubernetes infrastructure. The other three plans are managed.</p></details>
     </div>
   </section>
