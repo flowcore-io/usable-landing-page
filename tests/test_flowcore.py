@@ -18,7 +18,14 @@ class FlowcoreTests(unittest.TestCase):
             self.assertIn(f'href="{link}"', section)
         for term in ['TypeScript', '09:24 UTC', 'PostgreSQL', 'without an account']:
             self.assertIn(term, section)
-        self.assertIn(guide, (DIST / 'llms.txt').read_text())
+        index = (DIST / 'llms.txt').read_text()
+        self.assertIn(guide, index)
+        for term in ['14 minutes', 'six or more', 'planning service', 'PostgreSQL']:
+            self.assertIn(term, section)
+        for page in [index, overview]:
+            self.assertIn('same events', page)
+            self.assertNotIn('compare PostgreSQL with', page)
+            self.assertNotIn('compare it with PostgreSQL', page)
         self.assertIn('booking version used for billing', overview)
         self.assertIn('seats released', overview)
         self.assertNotIn('transformer that counts cancellations', overview)

@@ -11,7 +11,7 @@ function buildFlowcore(output) {
     });
   // Policy text from flowcore-landing-page@062b19c. Display email addresses as text per site convention.
   const pages = {
-    overview: 'Store events with Usable Flowcore and replay them to rebuild a report. Try a TypeScript booking example without an account and compare it with PostgreSQL.',
+    overview: 'Build a new service and rebuild a PostgreSQL read model from the same events with Usable Flowcore. Try the TypeScript example without an account.',
     'terms-of-service': 'Terms for using the Flowcore platform.',
     'privacy-policy': 'How Flowcore collects and uses personal data.',
     'fulfillment-policy': 'Delivery and access to Flowcore services.'
